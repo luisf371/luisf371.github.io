@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>AI Usage - Stream Deck Plugin | tekky.cc</title>
+  <meta name="description" content="A Stream Deck plugin that shows how much of your Claude Code, Codex, GitHub Copilot, and Antigravity quota you have used, and when each quota resets.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/plugins/aiusage.html">
+  <meta property="og:title" content="AI Usage - Stream Deck Plugin | tekky.cc">
+  <meta property="og:description" content="A Stream Deck plugin that shows how much of your Claude Code, Codex, GitHub Copilot, and Antigravity quota you have used, and when each quota resets.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/plugins/aiusage/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/plugins/aiusage.html">
+  <meta property="twitter:title" content="AI Usage - Stream Deck Plugin | tekky.cc">
+  <meta property="twitter:description" content="A Stream Deck plugin that shows how much of your Claude Code, Codex, GitHub Copilot, and Antigravity quota you have used, and when each quota resets.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/plugins/aiusage/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/extension.css">
+  <link rel="canonical" href="https://tekky.cc/plugins/aiusage.html">
+</head>
+
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle-icon"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../#projects" class="nav-link">Projects</a></li>
+        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="../#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="extension-header">
+    <div class="container">
+      <a href="../#projects" class="back-link">Back to projects</a>
+
+      <div class="extension-header-content">
+        <img src="../assets/images/icons/aiusage.png" alt="AI Usage icon" class="extension-header-icon" width="112" height="112">
+
+        <div class="extension-header-info">
+          <h1 class="extension-title">AI Usage</h1>
+          <p class="extension-tagline">Your AI quotas, one glance away.</p>
+
+          <div class="extension-meta">
+            <span class="tag tag-primary">Stream Deck Plugin</span>
+            <span class="tag">Windows &amp; macOS</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">v0.3.1</span>
+            <span class="tag">Coming soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="extension-content" tabindex="-1">
+
+    <section class="content-section">
+      <img src="../assets/images/plugins/aiusage/marquee.png" alt="AI Usage feature banner" class="extension-banner" width="1400" height="560">
+      <h2 class="section-heading">Overview</h2>
+      <p>
+        AI Usage puts your AI coding quotas on Stream Deck keys. Each key shows how much of a quota you have used and how long until it resets, so you can see at a glance whether there is room for one more big task.
+      </p>
+      <p>
+        It supports Claude Code, Codex CLI, GitHub Copilot, and Antigravity. Claude, Codex, and Copilot keys use the sign-in of each tool's own command-line app, so there is nothing extra to log in to.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Key Features</h2>
+      <ul class="features-list">
+        <li><span><strong>Four Providers:</strong> Claude and Codex show the 5-hour and 7-day windows. Copilot shows the monthly premium quota. Antigravity shows the shared Gemini quota.</span></li>
+        <li><span><strong>Reset Countdowns:</strong> Every window shows the time until it resets, such as <code>in 4h 16m</code>, updated every minute.</span></li>
+        <li><span><strong>Warning Colors:</strong> Bars and rings turn yellow, orange, then red as you near the limit. You choose the warning and critical levels.</span></li>
+        <li><span><strong>Five Themes:</strong> Standard, Minimal, Graphic, Graphic Minimal, and Circle Madness.</span></li>
+        <li><span><strong>Used or Left:</strong> Count up as you use a quota, or count down what is left.</span></li>
+        <li><span><strong>Single-Window Key:</strong> Show one window of one provider large, with its reset date, a countdown, or both.</span></li>
+        <li><span><strong>Gentle on Rate Limits:</strong> Keys only check while their page is shown, and keys for the same account share one request.</span></li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Screenshots</h2>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item">
+          <a href="../assets/images/plugins/aiusage/01-deck.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/plugins/aiusage/01-deck.png" alt="AI Usage — A Stream Deck full of usage keys for Claude, Codex, Copilot, and Antigravity." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Usage keys for Claude, Codex, Copilot, and Antigravity, in every theme.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/plugins/aiusage/02-themes.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/plugins/aiusage/02-themes.png" alt="AI Usage — The same quota shown in the Standard, Minimal, Graphic, Graphic Minimal, and Circle Madness themes." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Pick a theme for each key.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/plugins/aiusage/03-colors.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/plugins/aiusage/03-colors.png" alt="AI Usage — Keys turn green, yellow, orange, and red as usage rises." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Colors change as you get close to the limit.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/plugins/aiusage/04-settings.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/plugins/aiusage/04-settings.png" alt="AI Usage — Key settings for refresh interval, warning levels, theme, and key press action." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Set the refresh interval, warning levels, theme, and what a press does.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Installation</h2>
+      <p>AI Usage is not published yet. When it is, you will need:</p>
+      <ul>
+        <li>Stream Deck 7.1 or later, on Windows 10 or later or macOS 12 or later.</li>
+        <li>For each provider you want to show: Claude Code, Codex CLI, or the GitHub CLI installed and signed in, or the Antigravity CLI with a one-time status line setup.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">How to Use</h2>
+      <p>
+        <strong>1. Add a Key:</strong> Drag <strong>Claude Usage</strong>, <strong>Codex Usage</strong>, <strong>Copilot Usage</strong>, <strong>Antigravity Usage</strong>, or <strong>Usage (single window)</strong> onto a key.
+      </p>
+      <p>
+        <strong>2. Pick a Look:</strong> Select the key and choose a theme, warning levels, and whether percentages show used or left.
+      </p>
+      <p>
+        <strong>3. Glance:</strong> The key refreshes on its own. Set <strong>On key press</strong> to <strong>Refresh now</strong> if you want to check on demand.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Good to Know</h2>
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h3>Unofficial Endpoints</h3>
+          <p>Usage is read from endpoints that Claude Code, Codex, and Copilot use internally. They are not public APIs and can change or stop working without notice.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>Your Sign-ins</h3>
+          <p>The plugin only reads the sign-in files the official tools create. It never writes to them and never renews a Claude Code sign-in, so it cannot sign you out.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>Your Data</h3>
+          <p>Tokens stay in memory and are not saved to settings or logs. Usage requests go only to each provider's own usage endpoint.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>Rate Limits</h3>
+          <p>The limit belongs to your account. Other tools that read the same endpoint count against it too. Raise <strong>Refresh interval</strong> if a key shows <code>Rate Limited</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="extension-footer">
+      <a href="../#contact">Contact</a>
+      <a href="../#projects">← Back to Portfolio</a>
+    </footer>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <ul class="footer-links">
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><button class="footer-link" id="email-link" type="button">contact [at] tekky [dot] cc</button></li>
+        </ul>
+        <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

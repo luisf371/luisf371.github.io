@@ -1,6 +1,6 @@
 # tekky.cc - Developer Portfolio
 
-A portfolio of Chrome extensions and Windows apps built by **luisf371**.
+A portfolio of Chrome extensions, Windows apps, and plugins built by **luisf371**.
 
 **Live Site:** [https://tekky.cc](https://tekky.cc)
 
@@ -15,7 +15,7 @@ To **add or change a project**, edit `data/projects.json`:
 {
   "id": "myproject",                 // unique slug
   "name": "myProject",
-  "category": "extension",           // "extension" or "app" (drives the filter tabs)
+  "category": "extension",           // "extension", "app", or "plugin" (drives the filter tabs)
   "version": "1.0",                  // optional; shown as "v1.0" on the card
   "tagline": "One or two sentences shown on the card.",
   "banner": "assets/images/extensions/myproject/marquee.png",  // wide 5:2 preview image
@@ -42,6 +42,9 @@ To **add or change a project**, edit `data/projects.json`:
 8. **sUndoClose** - Restore recently closed tabs with searchable local history
 9. **sExport Tabs** - Export and restore windows and tab groups as plain text
 10. **sWinShortcuts** - Per-application keyboard and mouse remapping for Windows
+11. **NppMarkdownReader** - Notepad++ plugin that shows Markdown as a reading view in the same pane
+12. **AI Usage** - Stream Deck plugin for Claude Code, Codex, Copilot, and Antigravity quotas
+13. **Audio Master** - Stream Deck plugin for outputs, per-app volume, Discord, and game/chat balance
 
 Versions live in `data/projects.json`. Extension source: [luisf371/Chrome-Extensions](https://github.com/luisf371/Chrome-Extensions)
 
@@ -61,6 +64,7 @@ Versions live in `data/projects.json`. Extension source: [luisf371/Chrome-Extens
 │   └── projects.json       # ★ Single source of truth for all projects
 ├── extensions/             # Individual extension detail pages
 ├── apps/                   # Individual desktop-app detail pages
+├── plugins/                # Individual plugin detail pages
 ├── blog/                   # Blog section
 ├── assets/
 │   ├── css/                # Stylesheets (main.css, home.css, extension.css, blog.css)

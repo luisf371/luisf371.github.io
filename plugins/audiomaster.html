@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>Audio Master - Stream Deck Plugin | tekky.cc</title>
+  <meta name="description" content="A Windows Stream Deck plugin that switches audio outputs, controls each app's volume, mutes and deafens Discord, and balances game and chat audio.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/plugins/audiomaster.html">
+  <meta property="og:title" content="Audio Master - Stream Deck Plugin | tekky.cc">
+  <meta property="og:description" content="A Windows Stream Deck plugin that switches audio outputs, controls each app's volume, mutes and deafens Discord, and balances game and chat audio.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/plugins/audiomaster/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/plugins/audiomaster.html">
+  <meta property="twitter:title" content="Audio Master - Stream Deck Plugin | tekky.cc">
+  <meta property="twitter:description" content="A Windows Stream Deck plugin that switches audio outputs, controls each app's volume, mutes and deafens Discord, and balances game and chat audio.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/plugins/audiomaster/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/extension.css">
+  <link rel="canonical" href="https://tekky.cc/plugins/audiomaster.html">
+</head>
+
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle-icon"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../#projects" class="nav-link">Projects</a></li>
+        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="../#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="extension-header">
+    <div class="container">
+      <a href="../#projects" class="back-link">Back to projects</a>
+
+      <div class="extension-header-content">
+        <img src="../assets/images/icons/audiomaster.png" alt="Audio Master icon" class="extension-header-icon" width="112" height="112">
+
+        <div class="extension-header-info">
+          <h1 class="extension-title">Audio Master</h1>
+          <p class="extension-tagline">Every audio control, one key away.</p>
+
+          <div class="extension-meta">
+            <span class="tag tag-primary">Stream Deck Plugin</span>
+            <span class="tag">Windows</span>
+            <span class="tag">Python</span>
+            <span class="tag">v1.4.1</span>
+            <span class="tag">Coming soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="extension-content" tabindex="-1">
+
+    <section class="content-section">
+      <img src="../assets/images/plugins/audiomaster/marquee.png" alt="Audio Master feature banner" class="extension-banner" width="1400" height="560">
+      <h2 class="section-heading">Overview</h2>
+      <p>
+        Audio Master gathers the Windows audio controls you reach for most onto Stream Deck keys. Switch between speakers and headset, change one app's volume without opening the mixer, and mute or deafen yourself in Discord without leaving your game.
+      </p>
+      <p>
+        Every key shows its current state: the active output, an app's volume level, or whether your mic is live. It replaces several separate plugins with one.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Key Features</h2>
+      <ul class="features-list">
+        <li><span><strong>Output Toggle:</strong> One key swaps the default playback device between two outputs you choose and shows which one is active.</span></li>
+        <li><span><strong>App Volume:</strong> A key shows an app's own icon and volume level. Tap it to mute, or use up and down keys to change the level in steps.</span></li>
+        <li><span><strong>Follow the Focused App:</strong> Set a volume key to <strong>Auto</strong> and it controls whichever app is in front.</span></li>
+        <li><span><strong>Discord Mute and Deafen:</strong> Toggle self-mute and self-deafen, with the key updating live from Discord.</span></li>
+        <li><span><strong>Discord Volume:</strong> Step Discord's output volume up to 200% or mic gain up to 100%.</span></li>
+        <li><span><strong>Game/Chat Balance:</strong> Two keys shift the balance between a game and your chat app, like the dial on a gaming headset. Hold for one second to reset.</span></li>
+        <li><span><strong>Media Keys:</strong> Play, pause, next, and previous track, sent to whichever app is playing.</span></li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Screenshots</h2>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item">
+          <a href="../assets/images/plugins/audiomaster/01-deck.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/plugins/audiomaster/01-deck.png" alt="Audio Master — A Stream Deck with output, app volume, Discord, balance, and media keys." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Output, app volume, Discord, balance, and media keys on one deck.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/plugins/audiomaster/02-output-toggle.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/plugins/audiomaster/02-output-toggle.png" alt="Audio Master — One key switches between speakers and headset." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">One key switches between speakers and headset.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/plugins/audiomaster/03-app-volume.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/plugins/audiomaster/03-app-volume.png" alt="Audio Master — Keys showing each app's volume level, a muted app, and volume up and down." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">See and change each app's volume from its own key.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/plugins/audiomaster/04-discord.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/plugins/audiomaster/04-discord.png" alt="Audio Master — Discord mute, deafen, and voice volume keys." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Mute, deafen, and set Discord's volume without switching windows.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Installation</h2>
+      <p>Audio Master is not published yet. When it is, you will need:</p>
+      <ul>
+        <li>Windows 10 or 11 and Stream Deck 6.6 or later.</li>
+        <li>For the Discord keys, the Discord desktop app and a free Discord developer application that you authorize once from the key's settings.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">How to Use</h2>
+      <p>
+        <strong>1. Add a Key:</strong> Drag an action from the <strong>Audio Master</strong> category onto a key.
+      </p>
+      <p>
+        <strong>2. Choose a Target:</strong> Pick the two output devices, the app to control, or <strong>Auto — foreground app</strong>.
+      </p>
+      <p>
+        <strong>3. Press:</strong> The key acts at once and shows the new state.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Good to Know</h2>
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h3>Discord Setup</h3>
+          <p>Discord only lets apps you own control voice settings. Creating your own Discord application takes about two minutes, once.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>Discord Resets on Exit</h3>
+          <p>When Stream Deck or the plugin closes, Discord returns mute and deafen to how they were before the plugin changed them.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>Exclusive-Mode Audio</h3>
+          <p>Apps that take exclusive control of an audio device bypass Windows app volume. Use the app's own volume controls for those.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>Your Data</h3>
+          <p>Audio control runs on your PC. The Discord sign-in is saved in Stream Deck's settings on your PC, is only sent to Discord, and renews itself until you revoke it.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="extension-footer">
+      <a href="../#contact">Contact</a>
+      <a href="../#projects">← Back to Portfolio</a>
+    </footer>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <ul class="footer-links">
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><button class="footer-link" id="email-link" type="button">contact [at] tekky [dot] cc</button></li>
+        </ul>
+        <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>
