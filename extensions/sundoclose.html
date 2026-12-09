@@ -8,10 +8,23 @@
     content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 
   <title>sUndoClose - Chrome Extension | tekky.cc</title>
-  <meta name="description"
-    content="Quickly restore recently closed tabs and windows with keyboard shortcuts. Never lose an important tab again.">
+  <meta name="description" content="Reopen recently closed tabs quickly with a searchable local history popup, batch restore, and Alt+Z keyboard shortcut.">
 
-  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/sundoclose.html">
+  <meta property="og:title" content="sUndoClose - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="Reopen recently closed tabs quickly with a searchable local history popup, batch restore, and Alt+Z keyboard shortcut.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/sundoclose/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/sundoclose.html">
+  <meta property="twitter:title" content="sUndoClose - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="Reopen recently closed tabs quickly with a searchable local history popup, batch restore, and Alt+Z keyboard shortcut.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/sundoclose/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/extension.css">
   <link rel="canonical" href="https://tekky.cc/extensions/sundoclose.html">
@@ -19,18 +32,21 @@
 
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <nav class="nav">
     <div class="nav-container">
-      <a href="../" class="nav-brand">tekky.cc</a>
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span class="nav-toggle-icon"></span>
       </button>
       <ul class="nav-links">
         <li><a href="../#extensions" class="nav-link">Extensions</a></li>
         <li><a href="../#applications" class="nav-link">Applications</a></li>
-        <li><a href="../blog/" class="nav-link">Blog</a></li>
-        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank"
-            rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="../#contact" class="nav-link">Contact</a></li>
         <li>
           <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
@@ -56,25 +72,25 @@
 
   <header class="extension-header">
     <div class="container">
-      <a href="/" class="back-link">Back to Extensions</a>
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
 
       <div class="extension-header-content">
-        <img src="../assets/images/icons/sundoclose.png" alt="sUndoClose icon" class="extension-header-icon">
+        <img src="../assets/images/icons/sundoclose.png" alt="sUndoClose icon" class="extension-header-icon" width="112" height="112">
 
         <div class="extension-header-info">
           <h1 class="extension-title">sUndoClose</h1>
-          <p class="extension-tagline">Never lose a tab again</p>
+          <p class="extension-tagline">Closed it by mistake? Bring it back.</p>
 
           <div class="extension-meta">
             <span class="tag tag-primary">Productivity</span>
             <span class="tag">Tabs</span>
             <span class="tag">Fork</span>
             <span class="tag">Manifest V3</span>
+            <span class="tag">v1.3</span>
           </div>
 
           <div class="extension-actions">
-            <a href="https://github.com/luisf371/sUndoClose" class="btn btn-primary" target="_blank"
-              rel="noopener noreferrer">View on GitHub</a>
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sUndoClose" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
             <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
           </div>
         </div>
@@ -82,51 +98,65 @@
     </div>
   </header>
 
-  <main class="extension-content">
+  <main id="main-content" class="extension-content" tabindex="-1">
 
     <section class="content-section">
+      <img src="../assets/images/extensions/sundoclose/marquee.png" alt="sUndoClose feature banner" class="extension-banner" width="1400" height="560">
       <h2 class="section-heading">Overview</h2>
       <p>
-        sUndoClose is a fork of the popular "Simple Undo Close" extension that makes it easy to restore recently
-        closed tabs and windows. We've all accidentally closed an important tab or window—this extension ensures you can
-        get it back with just one click or keyboard shortcut.
+        sUndoClose is a modernized Manifest V3 fork of the classic "Sexy Undo Close Tab" extension by J K. Whenever you accidentally close a tab, reopen it instantly with <code>Alt+Z</code> or pick it from a searchable popup list.
       </p>
       <p>
-        The extension maintains a session history of your closed tabs and windows, displaying them in a clean popup
-        interface with favicons for easy identification. You can restore individual tabs or entire windows, and the
-        extension supports multi-language localization.
-      </p>
-      <p>
-        With keyboard shortcut support (Alt+Z by default, MacCtrl+Z on Mac), recovering closed tabs is faster than ever.
-        The extension is lightweight, fast, and designed to stay out of your way until you need it.
+        Unlike Chrome’s short built-in recently-closed menu, sUndoClose maintains a customizable local list of closed tabs (excluding Incognito tabs), with elapsed time labels, site favicons, keyboard navigation, and optional batch selection.
       </p>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Key Features</h2>
       <ul class="features-list">
-        <li><strong>Restore Closed Tabs:</strong> Quickly reopen recently closed tabs with one click</li>
-        <li><strong>Restore Windows:</strong> Recover entire closed windows, not just individual tabs</li>
-        <li><strong>Powerful Search:</strong> Quickly find a specific closed tab by typing in the popup search bar</li>
-        <li><strong>Keyboard Shortcut:</strong> Use Alt+Z (MacCtrl+Z on Mac) to restore the most recent tab</li>
-        <li><strong>Customizable Experience:</strong> Toggle tab count badge, adjust history limits, choose themes, and
-          modify popup width</li>
-        <li><strong>Session History:</strong> View a list of all recently closed tabs and windows</li>
-        <li><strong>Favicon Display:</strong> See website icons for easy visual identification</li>
-        <li><strong>Privacy Focused:</strong> Your data stays local; the extension only interacts with your history
-          locally</li>
-        <li><strong>Lightweight & Fast:</strong> Built on Manifest V3 with a modern service worker architecture</li>
+        <li><span><strong>Instant Undo Shortcut:</strong> Press <code>Alt+Z</code> (<code>MacCtrl+Z</code> on macOS) or double-click the toolbar icon to reopen your last closed tab.</span></li>
+        <li><span><strong>Searchable Local History:</strong> Filter closed tabs by title or URL directly in the popup search bar.</span></li>
+        <li><span><strong>Batch Open &amp; Delete:</strong> Select multiple closed tabs at once (long-press an entry) to reopen or delete them together.</span></li>
+        <li><span><strong>Keyboard Navigation:</strong> Move through the list with arrow keys and press Enter to restore.</span></li>
+        <li><span><strong>Customizable Popup &amp; History Size:</strong> Adjust how many closed tabs to remember, items per page, popup width, and optional badge counts.</span></li>
+        <li><span><strong>Incognito Exclusion:</strong> Keeps restored, new-window placeholder, and Incognito tabs out of your saved history.</span></li>
+        <li><span><strong>Themes &amp; 10 Languages:</strong> Light, Dark, and System theme modes, localized into 10 languages.</span></li>
       </ul>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Screenshots</h2>
-      <div class="screenshot-placeholder">
-        <div class="screenshot-placeholder-icon">📸</div>
-        <h3 class="screenshot-placeholder-title">Screenshots Coming Soon</h3>
-        <p class="screenshot-placeholder-text">
-          Preview images will be added shortly to showcase the popup interface and session history.
-        </p>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item screenshot-item--wide">
+          <a href="../assets/images/extensions/sundoclose/01-closed-tabs.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sundoclose/01-closed-tabs.png" alt="sUndoClose — See every recently closed tab newest first with how long ago it closed." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">See every recently closed tab newest first with how long ago it closed.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sundoclose/02-search.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sundoclose/02-search.png" alt="sUndoClose — Filter your closed-tab history as you type." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Filter your closed-tab history as you type.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sundoclose/03-select-several.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sundoclose/03-select-several.png" alt="sUndoClose — Long-press to switch to checkboxes and restore several tabs together." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Long-press to switch to checkboxes and restore several tabs together.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sundoclose/04-light-theme.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sundoclose/04-light-theme.png" alt="sUndoClose — Switch between Dark, Light, and System themes." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Switch between Dark, Light, and System themes.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sundoclose/05-options.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sundoclose/05-options.png" alt="sUndoClose — Customize history limits, search scope, layout width, and appearance." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Customize history limits, search scope, layout width, and appearance.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -142,35 +172,26 @@
         <div class="installation-method">
           <h3>Option 2: Install from Source (Developer Mode)</h3>
           <ol>
-            <li>Download or clone the repository from <a href="https://github.com/luisf371/sUndoClose"
-                target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li>Open Chrome and navigate to <code>chrome://extensions/</code></li>
-            <li>Enable <strong>"Developer mode"</strong> using the toggle in the top right corner</li>
-            <li>Click <strong>"Load unpacked"</strong></li>
-            <li>Select the directory where you downloaded/cloned the extension</li>
-            <li>The extension icon will appear in your toolbar—click it to see closed tabs</li>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sUndoClose</code> folder.</li>
           </ol>
-          <p style="margin-top: 1rem;">
-            <strong>Configure Keyboard Shortcut:</strong> Go to <code>chrome://extensions/shortcuts</code> to customize
-            the keyboard command (default: Alt+Z).
-          </p>
         </div>
+        
       </div>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">How to Use</h2>
       <p>
-        <strong>1. Click Extension Icon:</strong> Click the sUndoClose icon in your toolbar to see a list of
-        recently closed tabs and windows.
+        <strong>1. Reopen the Latest Tab:</strong> Press <code>Alt+Z</code> (customizable at <code>chrome://extensions/shortcuts</code>) to bring back the tab you just closed.
       </p>
       <p>
-        <strong>2. Use Keyboard Shortcut:</strong> Press Alt+Z (or your custom shortcut) to instantly restore the most
-        recently closed tab.
+        <strong>2. Browse or Search History:</strong> Click the toolbar icon to view or search recently closed tabs with timestamps and favicons.
       </p>
       <p>
-        <strong>3. Select from History:</strong> From the popup, click on any closed tab to restore it, or click a
-        window entry to restore all its tabs.
+        <strong>3. Multi-Select Restore:</strong> Long-press a list item to select multiple entries and reopen or remove them together.
       </p>
     </section>
 
@@ -178,35 +199,33 @@
       <h2 class="section-heading">Privacy Policy</h2>
       <div class="privacy-grid">
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🛡️</span> Data Collection</h3>
-          <p>sUndoClose does <strong>not</strong> collect, store, or transmit any personal data.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
+          <p>sUndoClose does <strong>not</strong> collect, upload, or share your browsing or closed-tab history.</p>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">💾</span> Storage</h3>
-          <p>
-            UI preferences and history limits are stored using Chrome's sync storage API. This data:
-          </p>
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>Closed-tab history stays on your device in <code>chrome.storage.local</code>; UI preferences use <code>chrome.storage.sync</code>:</p>
           <ul>
-            <li>Never leaves your browser/Google account</li>
-            <li>Is only used for configuration</li>
-            <li>Can be cleared by uninstalling</li>
+            <li>Incognito tabs are excluded from saved history</li>
+            <li>Closed-tab URLs and titles remain strictly local</li>
+            <li>Clear your history anytime from the popup or Options page</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🔒</span> Permissions</h3>
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
           <ul>
-            <li><strong>tabs:</strong> Restore closed tabs</li>
-            <li><strong>favicon:</strong> Display website icons</li>
-            <li><strong>storage:</strong> Save settings</li>
-            <li><strong>history:</strong> Local restoration interaction</li>
+            <li><strong>tabs:</strong> Track closed regular tabs and reopen tabs you select</li>
+            <li><strong>favicon:</strong> Display website icons in the closed-tabs popup</li>
+            <li><strong>storage:</strong> Save local closed-tab history and extension settings</li>
+            <li><strong>history:</strong> Support local history lookup and clearing options</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🚫</span> Third Parties</h3>
-          <p>No third-party services, analytics, or tracking of any kind.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
+          <p>No third-party services, analytics, or external servers are used.</p>
         </div>
       </div>
     </section>
@@ -216,7 +235,7 @@
       <table class="technical-table">
         <tr>
           <td>Version</td>
-          <td>1.0.0</td>
+          <td>1.3</td>
         </tr>
         <tr>
           <td>Manifest Version</td>
@@ -227,26 +246,28 @@
           <td>tabs, favicon, storage, history</td>
         </tr>
         <tr>
-          <td>Type</td>
-          <td>Fork (based on Simple Undo Close)</td>
-        </tr>
-        <tr>
           <td>Default Shortcut</td>
-          <td>Alt+Z (Windows/Linux), MacCtrl+Z (Mac)</td>
+          <td>Alt+Z (MacCtrl+Z on macOS)</td>
         </tr>
         <tr>
-          <td>Status</td>
-          <td>Active Development</td>
+          <td>Languages</td>
+          <td>English, Spanish, French, Hungarian, Japanese, Portuguese (Brazil), Russian, Serbian, Chinese (Simplified), Chinese (Traditional)</td>
+        </tr>
+        <tr>
+          <td>Type</td>
+          <td>Fork (based on Sexy Undo Close Tab by J K)</td>
+        </tr>
+        <tr>
+          <td>License</td>
+          <td>MIT</td>
         </tr>
       </table>
     </section>
 
     <footer class="extension-footer">
-      <a href="https://github.com/luisf371/sUndoClose" target="_blank" rel="noopener noreferrer">View Source
-        Code</a>
-      <a href="https://github.com/luisf371/sUndoClose/issues" target="_blank"
-        rel="noopener noreferrer">Report Issues</a>
-      <a href="../">← Back to Portfolio</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sUndoClose" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
     </footer>
 
   </main>
@@ -255,10 +276,10 @@
     <div class="container">
       <div class="footer-content">
         <ul class="footer-links">
-          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank"
-              rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
           <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
-          <li><a href="#" class="footer-link">Privacy</a></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
         </ul>
         <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
       </div>

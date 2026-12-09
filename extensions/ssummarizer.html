@@ -8,10 +8,23 @@
     content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 
   <title>sSummarizer - Chrome Extension | tekky.cc</title>
-  <meta name="description"
-    content="AI-powered summarization for web pages and YouTube videos. Transform long content into concise summaries instantly with multiple AI model support.">
+  <meta name="description" content="AI-powered summarization for web pages, YouTube videos with clickable timestamps, and Reddit threads using your own API key.">
 
-  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/ssummarizer.html">
+  <meta property="og:title" content="sSummarizer - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="AI-powered summarization for web pages, YouTube videos with clickable timestamps, and Reddit threads using your own API key.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/ssummarizer/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/ssummarizer.html">
+  <meta property="twitter:title" content="sSummarizer - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="AI-powered summarization for web pages, YouTube videos with clickable timestamps, and Reddit threads using your own API key.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/ssummarizer/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/extension.css">
   <link rel="canonical" href="https://tekky.cc/extensions/ssummarizer.html">
@@ -19,18 +32,21 @@
 
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <nav class="nav">
     <div class="nav-container">
-      <a href="../" class="nav-brand">tekky.cc</a>
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span class="nav-toggle-icon"></span>
       </button>
       <ul class="nav-links">
         <li><a href="../#extensions" class="nav-link">Extensions</a></li>
         <li><a href="../#applications" class="nav-link">Applications</a></li>
-        <li><a href="../blog/" class="nav-link">Blog</a></li>
-        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="../#contact" class="nav-link">Contact</a></li>
         <li>
           <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
@@ -56,145 +72,139 @@
 
   <header class="extension-header">
     <div class="container">
-      <a href="/" class="back-link">Back to Extensions</a>
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
 
       <div class="extension-header-content">
-        <img src="../assets/images/icons/ssummarizer.png" alt="sSummarizer icon" class="extension-header-icon">
+        <img src="../assets/images/icons/ssummarizer.png" alt="sSummarizer icon" class="extension-header-icon" width="112" height="112">
 
         <div class="extension-header-info">
           <h1 class="extension-title">sSummarizer</h1>
-          <p class="extension-tagline">AI-powered web content summarization</p>
+          <p class="extension-tagline">Summaries that stay in context.</p>
 
           <div class="extension-meta">
             <span class="tag tag-primary">AI</span>
             <span class="tag">Productivity</span>
             <span class="tag tag-success">Original</span>
             <span class="tag">Manifest V3</span>
+            <span class="tag">v2.1</span>
           </div>
 
           <div class="extension-actions">
-            <a href="https://github.com/luisf371/sSummarizer" class="btn btn-primary" target="_blank"
-              rel="noopener noreferrer">View on GitHub</a>
-            <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sSummarizer" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a href="https://chromewebstore.google.com/detail/mfeinoceemlohofficjnlgdbfaomhhpj" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="extension-content">
+  <main id="main-content" class="extension-content" tabindex="-1">
 
     <section class="content-section">
+      <img src="../assets/images/extensions/ssummarizer/marquee.png" alt="sSummarizer feature banner" class="extension-banner" width="1400" height="560">
       <h2 class="section-heading">Overview</h2>
       <p>
-        The web is noisy. You click an article, 4,000 words. YouTubers include sponsor and filler content. Check a
-        Reddit thread, 200+ nested comments.
-        sSummarizer cuts through the noise. One click turns any page into a clean, readable summary.
+        The web is noisy. Long articles, YouTube videos, and deep Reddit threads take time to sift through. sSummarizer cuts through the noise so one click (or <code>Alt+Shift+S</code>) turns the active page into a clear, readable summary.
       </p>
       <p>
-        sSummarizer is a lightweight, browser-native extension that runs entirely on your device. It uses a custom
-        content extractor to identify the main body of text, video transcripts, or nested comment structures, then sends
-        that context directly to your chosen AI provider for an accurate, high-quality summary.
+        It extracts main page text, YouTube transcripts, or nested Reddit comments directly inside your browser and sends that content straight over HTTPS to the AI provider you choose. There is no middleman server or API markup.
       </p>
       <p>
-        Connect directly to your favorite AI models like OpenAI, Claude, Gemini, OpenRouter, or Perplexity and watch the
-        summary generate in real-time. Keep the conversation going by asking follow-up questions directly in the
-        extension!
+        Customize how summaries look with slash commands like <code>/bullets</code>, <code>/tldr</code>, or <code>/faq</code>, click YouTube timestamps to jump directly in the video player, and ask follow-up questions in the same floating window.
       </p>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Key Features</h2>
       <ul class="features-list">
-        <li><span><strong>Multi-Platform Support:</strong> Summarize web pages, news articles, YouTube videos, and
-            Reddit
-            threads.</span></li>
-        <li><span><strong>AI Provider Choice:</strong> Connect directly to your favorite AI models like OpenAI, Claude,
-            Gemini, OpenRouter, or Perplexity.</span></li>
-        <li><span><strong>Custom Slash Commands:</strong> Create and save personalized shortcuts like <code>/tldr</code>
-            or <code>/faq</code> that customize how the AI responds.</span></li>
-        <li><span><strong>Quick Slash Selection:</strong> Choose from your saved commands to instantly generate the
-            summary in
-            your preferred style.</span></li>
-        <li><span><strong>Interactive Chat:</strong> Keep the conversation going by asking follow-up questions!</span>
-        </li>
-        <li><span><strong>Streaming Support:</strong> Watch the summary write itself in real-time.</span></li>
-        <li><span><strong>Context Menu:</strong> Highlight any text on a page, right-click, and easily summarize just
-            that
-            specific part.</span></li>
+        <li><span><strong>Multi-Platform Support:</strong> Summarize web pages, news articles, YouTube videos and Shorts, and Reddit threads (1 to 500 comments).</span></li>
+        <li><span><strong>Clickable YouTube Timestamps:</strong> Time references like <code>[03:45]</code> render as clickable chips that jump the YouTube video player to that moment, with optional 15-second transcript grouping.</span></li>
+        <li><span><strong>Eight AI Providers:</strong> Connect directly to OpenAI, Azure OpenAI, Anthropic Claude, Google Gemini, Groq, OpenRouter, Perplexity, or Z.ai GLM with separate saved credentials and model per provider.</span></li>
+        <li><span><strong>Custom Slash Commands:</strong> Create and save shortcuts like <code>/tldr</code>, <code>/faq</code>, or <code>/bullets</code>, and star one as your default command.</span></li>
+        <li><span><strong>Interactive Follow-Up Chat:</strong> Ask follow-up questions directly inside the floating summary window without losing page context.</span></li>
+        <li><span><strong>Local Summary History:</strong> Caches your last 25 summaries locally by URL so reopening a page shows the saved summary right away, with Refresh and Clear History controls.</span></li>
+        <li><span><strong>Keyboard Shortcut:</strong> Press <code>Alt+Shift+S</code> (<code>Ctrl+Shift+S</code> on macOS) to summarize the active page, customizable in Chrome shortcuts.</span></li>
+        <li><span><strong>Resilient Streaming:</strong> Watch responses stream in real time with automatic retries (up to 3 attempts) on transient network drops or overloads.</span></li>
+        <li><span><strong>Right-Click Selection:</strong> Highlight text on any page and summarize just that selection using your starred default slash command.</span></li>
       </ul>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Supported AI Providers</h2>
-      <p>
-        sSummarizer connects directly to your favorite AI providers. You provide your own API key—we don't markup AI
-        costs or act as a middleman.
-      </p>
-      <ul style="margin-left: 2rem; color: var(--text-secondary);">
-        <li><strong>OpenAI:</strong> GPT-5.2, GPT-5.3-Codex, etc.</li>
-        <li><strong>Anthropic:</strong> Claude 4.6 Opus, Claude 4.6 Sonnet, etc.</li>
-        <li><strong>Gemini:</strong> Gemini 3.1 Pro, Gemini 3 Flash, etc.</li>
-        <li><strong>OpenRouter:</strong> Access to dozens of models from various providers</li>
-        <li><strong>Perplexity:</strong> Sonar, Sonar Pro, Sonar Reasoning Pro or Sonar Deep Research</li>
+      <p>Connect directly with your own API key. Each provider stores its own key and model independently in extension settings:</p>
+      <ul class="features-list">
+        <li><span><strong>OpenAI:</strong> Default model hint <code>gpt-5.2</code> (plus custom OpenAI-compatible endpoints)</span></li>
+        <li><span><strong>Azure OpenAI:</strong> Your Azure resource and deployment name</span></li>
+        <li><span><strong>Anthropic:</strong> Direct browser access, default <code>claude-sonnet-4-6</code></span></li>
+        <li><span><strong>Google Gemini:</strong> Default <code>gemini-flash-latest</code></span></li>
+        <li><span><strong>Groq:</strong> Default <code>openai/gpt-oss-120b</code></span></li>
+        <li><span><strong>OpenRouter:</strong> Default <code>openrouter/auto</code> across dozens of models</span></li>
+        <li><span><strong>Perplexity:</strong> Default <code>sonar</code></span></li>
+        <li><span><strong>Z.ai GLM:</strong> Default <code>glm-5</code></span></li>
       </ul>
-      <p style="margin-top: 1.5rem;">
-        Configure your AI provider directly in the extension options page to get started. Many providers offer free
-        tiers!
-      </p>
     </section>
 
     <section class="content-section">
-      <h2 class="section-heading">Extension Preview</h2>
-      <img src="../assets/ssummarizer/ss-banner.png" alt="sSummarizer Banner"
-        style="width: 100%; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-
-      <div class="screenshot-grid"
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-        <img src="../assets/ssummarizer/ss-intro.png" alt="Intro Screen"
-          style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-        <img src="../assets/ssummarizer/ss-window.png" alt="Summarization Window"
-          style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-        <img src="../assets/ssummarizer/ss-slash.png" alt="Slash Commands"
-          style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-        <img src="../assets/ssummarizer/ss-rc.png" alt="Right Click Menu Context"
-          style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+      <h2 class="section-heading">Screenshots</h2>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item screenshot-item--wide">
+          <a href="../assets/images/extensions/ssummarizer/01-summary-hero.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/ssummarizer/01-summary-hero.png" alt="sSummarizer — Turn a long article into a structured summary without leaving the page." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Turn a long article into a structured summary without leaving the page.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/ssummarizer/02-reading-size.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/ssummarizer/02-reading-size.png" alt="sSummarizer — Adjust the summary text size for a more comfortable reading view." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Adjust the summary text size for a more comfortable reading view.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/ssummarizer/03-format-picker.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/ssummarizer/03-format-picker.png" alt="sSummarizer — Switch formats quickly using slash commands like /bullets, /tldr, or /faq." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Switch formats quickly using slash commands like /bullets, /tldr, or /faq.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/ssummarizer/04-faq-result.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/ssummarizer/04-faq-result.png" alt="sSummarizer — Reshape the same article into a concise question-and-answer summary." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Reshape the same article into a concise question-and-answer summary.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/ssummarizer/05-follow-up.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/ssummarizer/05-follow-up.png" alt="sSummarizer — Ask a follow-up question right inside the floating summary window." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Ask a follow-up question right inside the floating summary window.</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="content-section">
-      <h2 class="section-heading">Installation & Setup</h2>
+      <h2 class="section-heading">Installation</h2>
 
       <div class="installation-methods">
         <div class="installation-method">
-          <h3>Option 1: Chrome Web Store (Coming Soon)</h3>
-          <p>This extension will be available on the Chrome Web Store soon. Check back for updates!</p>
+          <h3>Option 1: Chrome Web Store</h3>
+          <p>Install directly from the <a href="https://chromewebstore.google.com/detail/mfeinoceemlohofficjnlgdbfaomhhpj" target="_blank" rel="noopener noreferrer">sSummarizer Chrome Web Store listing</a>.</p>
         </div>
 
         <div class="installation-method">
           <h3>Option 2: Install from Source (Developer Mode)</h3>
           <ol>
-            <li>Download or clone the repository from <a href="https://github.com/luisf371/sSummarizer" target="_blank"
-                rel="noopener noreferrer">GitHub</a></li>
-            <li>Open Chrome and navigate to <code>chrome://extensions/</code></li>
-            <li>Enable <strong>"Developer mode"</strong> using the toggle in the top right corner</li>
-            <li>Click <strong>"Load unpacked"</strong></li>
-            <li>Select the directory where you downloaded/cloned the extension</li>
-            <li>Click the extension icon and select "Options" to configure your API settings</li>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sSummarizer</code> folder.</li>
           </ol>
         </div>
-
         <div class="installation-method">
           <h3>Configuration</h3>
           <ol>
-            <li><strong>AI Provider:</strong> Choose from OpenAI, Claude, Gemini, OpenRouter, Perplexity, or Custom</li>
-            <li><strong>API Key:</strong> Your authentication key from the chosen AI provider</li>
-            <li><strong>Model Name:</strong> Specify which model to use (e.g., <code>gpt-5.2</code>,
-              <code>claude-4.6-sonnet-latest</code>)
-            </li>
-            <li><strong>System Prompt (Optional):</strong> Custom instructions for the AI to follow</li>
-            <li>Click <strong>"Test Connection"</strong> to verify your settings</li>
-            <li>Click <strong>"Save"</strong> to store your configuration</li>
+            <li>Open the extension <strong>Options</strong> page (clicking the icon without a key also shows a setup card with <strong>Open Settings</strong>).</li>
+            <li>Choose your <strong>AI Provider</strong> and enter your <strong>API Key</strong> and <strong>Model Name</strong>.</li>
+            <li>Optional: Customize your global system prompt, slash commands, and YouTube 15-second timestamp grouping.</li>
+            <li>Click <strong>Test Connection</strong> (30-second timeout) to verify your setup, then save.</li>
           </ol>
         </div>
       </div>
@@ -203,25 +213,16 @@
     <section class="content-section">
       <h2 class="section-heading">How to Use</h2>
       <p>
-        <strong>For Web Pages & Articles:</strong> Navigate to any webpage and click the extension icon. The extension
-        will extract
-        the text content and generate a summary in a floating window.
+        <strong>Web Pages &amp; Articles:</strong> Navigate to any webpage and click the toolbar icon or press <code>Alt+Shift+S</code>.
       </p>
       <p>
-        <strong>For YouTube Videos:</strong> Open any YouTube video page and click the extension icon. sSummarizer will
-        automatically pull the transcript from the current video and summarize it based on your prompt.
+        <strong>YouTube Videos &amp; Shorts:</strong> Open a YouTube video and activate sSummarizer to summarize its transcript and click generated timestamp chips to seek directly in the video.
       </p>
       <p>
-        <strong>Slash Commands:</strong> Type a slash (<code>/</code>) in the input to quickly select configured prompts
-        like <code>/tldr</code> or <code>/faq</code> and customize the summary style.
+        <strong>Slash Commands:</strong> Type <code>/</code> in the chat input to pick a saved command like <code>/tldr</code> or <code>/faq</code>, or star your favorite command as the default in Settings.
       </p>
       <p>
-        <strong>Interactive Chat:</strong> After the initial summary completes, you can continue the chat to ask
-        follow-up questions, request deeper explanations, or clarify specific parts of the text.
-      </p>
-      <p>
-        <strong>Window Controls:</strong> Drag the title bar to move the window, use A⁺/A⁻ buttons to adjust font size,
-        click − to minimize, or × to close.
+        <strong>Interactive Chat &amp; History:</strong> Ask follow-up questions after the initial summary finishes, or click <strong>Refresh</strong> on cached pages to regenerate a fresh summary.
       </p>
     </section>
 
@@ -229,35 +230,34 @@
       <h2 class="section-heading">Privacy Policy</h2>
       <div class="privacy-grid">
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🛡️</span> Data Collection</h3>
-          <p>sSummarizer does <strong>not</strong> collect, store, or transmit any personal data.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
+          <p>sSummarizer does <strong>not</strong> collect, store, or monetize your personal data or browsing history on any developer server.</p>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">💾</span> Storage</h3>
-          <p>
-            API keys and model preferences are stored using Chrome's storage API. This data:
-          </p>
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>API keys, per-provider model settings, slash commands, and the last 25 cached summaries are stored locally with <code>chrome.storage.local</code>:</p>
           <ul>
-            <li>Never leaves your browser</li>
-            <li>Is only used for authentication</li>
-            <li>Can be cleared by uninstalling</li>
+            <li>Stays on your device (note: Chrome local storage is not encrypted at rest)</li>
+            <li>API keys are sent only to the provider endpoint you configure to authenticate requests</li>
+            <li>Can be cleared in Settings or by uninstalling the extension</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🔒</span> Permissions</h3>
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
           <ul>
-            <li><strong>activeTab:</strong> Extract content for summary</li>
-            <li><strong>scripting:</strong> Apply extraction logic</li>
-            <li><strong>storage:</strong> Save API keys and settings</li>
-            <li><strong>contextMenus:</strong> "Summarize selection" feature</li>
+            <li><strong>activeTab:</strong> Read the active page only when you trigger a summary</li>
+            <li><strong>scripting:</strong> Inject the content extractor for web pages, YouTube, and Reddit</li>
+            <li><strong>storage:</strong> Save API keys, provider profiles, slash commands, and local summary history</li>
+            <li><strong>contextMenus:</strong> Add the "Summarize selection" right-click menu item</li>
+            <li><strong>Host permissions:</strong> Send HTTPS requests directly to your configured AI provider API</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🚫</span> Third Parties</h3>
-          <p>Content is sent directly to your configured AI provider. No other third-party services are used.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
+          <p>Extracted page content is sent only to the AI provider endpoint you configure. No analytics, tracking, or backend servers are used.</p>
         </div>
       </div>
     </section>
@@ -267,7 +267,7 @@
       <table class="technical-table">
         <tr>
           <td>Version</td>
-          <td>1.4</td>
+          <td>2.1</td>
         </tr>
         <tr>
           <td>Manifest Version</td>
@@ -278,22 +278,32 @@
           <td>activeTab, scripting, storage, contextMenus</td>
         </tr>
         <tr>
+          <td>Host Access</td>
+          <td>OpenAI, Azure OpenAI, Anthropic, Gemini, Groq, OpenRouter, Perplexity, Z.ai</td>
+        </tr>
+        <tr>
+          <td>Default Shortcut</td>
+          <td>Alt+Shift+S (MacCtrl+Shift+S on macOS)</td>
+        </tr>
+        <tr>
+          <td>Languages</td>
+          <td>English, Spanish, French, Japanese, Portuguese (Brazil), Chinese (Simplified)</td>
+        </tr>
+        <tr>
           <td>Type</td>
           <td>Original</td>
         </tr>
         <tr>
-          <td>Status</td>
-          <td>Active (v1.4)</td>
+          <td>License</td>
+          <td>MIT</td>
         </tr>
       </table>
     </section>
 
     <footer class="extension-footer">
-      <a href="https://github.com/luisf371/sSummarizer" target="_blank" rel="noopener noreferrer">View Source
-        Code</a>
-      <a href="https://github.com/luisf371/sSummarizer/issues" target="_blank" rel="noopener noreferrer">Report
-        Issues</a>
-      <a href="../">← Back to Portfolio</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sSummarizer" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
     </footer>
 
   </main>
@@ -302,10 +312,10 @@
     <div class="container">
       <div class="footer-content">
         <ul class="footer-links">
-          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank"
-              rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
           <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
-          <li><a href="#" class="footer-link">Privacy</a></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
         </ul>
         <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
       </div>

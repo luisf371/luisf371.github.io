@@ -128,9 +128,14 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Highlight current page in navigation
+  // Highlight current page in navigation (skip in-page hash links)
   const currentPath = window.location.pathname;
   document.querySelectorAll('.nav-link').forEach(link => {
+    const rawHref = link.getAttribute('href') || '';
+    if (rawHref.includes('#')) {
+      link.classList.remove('active');
+      return;
+    }
     const linkPath = new URL(link.href).pathname;
     if (linkPath === currentPath) {
       link.classList.add('active');

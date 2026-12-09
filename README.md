@@ -6,12 +6,17 @@ Portfolio website showcasing Chrome extensions for productivity and enhanced bro
 
 ## 📦 Featured Extensions
 
-1. **sNeatBookmarks** - Elegant tree-style bookmark management
-2. **sBookmarkCleaner** - Find and remove broken bookmarks and duplicates
-3. **sGestures** - Navigate with simple mouse gestures
-4. **sUndoClose** - Restore recently closed tabs and windows
-5. **sSummarizer** - AI-powered web content summarization
-6. **sTabControl** - Advanced tab management for power users
+1. **sSummarizer** (`v2.1`) - AI-powered page, YouTube, and Reddit summarization
+2. **sYoutubePlaylist** (`v0.7`) - YouTube subscription playlist groups and feed filter bar
+3. **sRedditHighlighter** (`v1.5.1`) - Highlights new Reddit comments since your last visit
+4. **sNeatBookmarks** (`v1.4`) - Tree-style bookmark management popup
+5. **sBookmarkCleaner** (`v1.3`) - Find dead bookmarks (`404`, `410`, DNS errors), duplicates, and sort folders
+6. **sGestures** (`v1.3.1`) - Mouse gestures and rocker-click navigation
+7. **sTabControl** (`v1.5`) - New-tab placement, post-close focus, and duplicate-tab prevention
+8. **sUndoClose** (`v1.3`) - Restore recently closed tabs with searchable local history
+9. **sExport Tabs** (`v0.4.1`) - Export and restore windows and tab groups as plain text
+
+Source repository: [luisf371/Chrome-Extensions](https://github.com/luisf371/Chrome-Extensions)
 
 ## 🛠️ Tech Stack
 
@@ -39,7 +44,7 @@ Portfolio website showcasing Chrome extensions for productivity and enhanced bro
 
 ## 🚀 Deployment
 
-This site is automatically deployed via GitHub Pages when changes are pushed to the `main` branch.
+This site is automatically deployed via GitHub Pages when changes are pushed to the `master` branch.
 
 ### Local Setup
 
@@ -49,7 +54,7 @@ This site is automatically deployed via GitHub Pages when changes are pushed to 
 
 ### GitHub Pages Configuration
 
-- **Source:** Deploy from branch `main` / root
+- **Source:** Deploy from branch `master` / root
 - **Custom domain:** tekky.cc
 - **Enforce HTTPS:** Enabled
 
@@ -76,10 +81,6 @@ This portfolio website code is open source. Individual Chrome extensions have th
 
 - **GitHub:** [https://github.com/luisf371](https://github.com/luisf371)
 - **Email:** contact [at] tekky [dot] cc
-
----
-
-**Note:** Replace `[YOURUSERNAME]` with your actual GitHub username throughout the codebase.
 
 ## 📝 Blog
 

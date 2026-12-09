@@ -8,10 +8,23 @@
     content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 
   <title>sGestures - Chrome Extension | tekky.cc</title>
-  <meta name="description"
-    content="Navigate Chrome with intuitive mouse gestures for faster browsing. Simple, lightweight, and customizable mouse gesture extension.">
+  <meta name="description" content="Lightweight right-click mouse gestures and rocker clicks for Chrome with customizable trails, actions, and instant settings sync.">
 
-  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/sgestures.html">
+  <meta property="og:title" content="sGestures - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="Lightweight right-click mouse gestures and rocker clicks for Chrome with customizable trails, actions, and instant settings sync.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/sgestures/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/sgestures.html">
+  <meta property="twitter:title" content="sGestures - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="Lightweight right-click mouse gestures and rocker clicks for Chrome with customizable trails, actions, and instant settings sync.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/sgestures/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/extension.css">
   <link rel="canonical" href="https://tekky.cc/extensions/sgestures.html">
@@ -19,18 +32,21 @@
 
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <nav class="nav">
     <div class="nav-container">
-      <a href="../" class="nav-brand">tekky.cc</a>
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span class="nav-toggle-icon"></span>
       </button>
       <ul class="nav-links">
         <li><a href="../#extensions" class="nav-link">Extensions</a></li>
         <li><a href="../#applications" class="nav-link">Applications</a></li>
-        <li><a href="../blog/" class="nav-link">Blog</a></li>
-        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank"
-            rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="../#contact" class="nav-link">Contact</a></li>
         <li>
           <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
@@ -56,25 +72,25 @@
 
   <header class="extension-header">
     <div class="container">
-      <a href="/" class="back-link">Back to Extensions</a>
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
 
       <div class="extension-header-content">
-        <img src="../assets/images/icons/sgestures.png" alt="sGestures icon" class="extension-header-icon">
+        <img src="../assets/images/icons/sgestures.png" alt="sGestures icon" class="extension-header-icon" width="112" height="112">
 
         <div class="extension-header-info">
           <h1 class="extension-title">sGestures</h1>
-          <p class="extension-tagline">Navigate with simple mouse gestures</p>
+          <p class="extension-tagline">Browse with a flick of the mouse.</p>
 
           <div class="extension-meta">
             <span class="tag tag-primary">Productivity</span>
             <span class="tag">Navigation</span>
             <span class="tag tag-success">Original</span>
             <span class="tag">Manifest V3</span>
+            <span class="tag">v1.3.1</span>
           </div>
 
           <div class="extension-actions">
-            <a href="https://github.com/luisf371/sGestures" class="btn btn-primary" target="_blank"
-              rel="noopener noreferrer">View on GitHub</a>
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sGesture" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
             <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
           </div>
         </div>
@@ -82,69 +98,58 @@
     </div>
   </header>
 
-  <main class="extension-content">
+  <main id="main-content" class="extension-content" tabindex="-1">
 
     <section class="content-section">
+      <img src="../assets/images/extensions/sgestures/marquee.png" alt="sGestures feature banner" class="extension-banner" width="1400" height="560">
       <h2 class="section-heading">Overview</h2>
       <p>
-        sGestures (Simple Gestures) is a lightweight mouse gesture extension with zero bloat. It allows you to navigate
-        Chrome faster by using intuitive mouse movements instead of clicking buttons or using keyboard shortcuts.
+        sGestures adds fast, bloat-free mouse gestures and Opera-style rocker clicks to Chrome. Hold the right mouse button, move in a direction, and release to go back, forward, reload, open or close tabs, reopen closed tabs, or jump to the top or bottom of a page.
       </p>
       <p>
-        Hold down your mouse button and move in a direction (up, down, left, right) to perform actions like going back,
-        forward, opening new tabs, closing tabs, scrolling, and more. The extension provides visual feedback with
-        customizable gesture trails and supports rocker gestures for additional functionality.
-      </p>
-      <p>
-        Designed for performance and simplicity, sGestures runs efficiently with minimal resource usage and works on all
-        websites.
+        Visual gesture trails and rocker clicks are optional and off by default so nothing gets in your way unless you enable them. Changes made in the toolbar popup or Options page apply right away on open tabs without reloading.
       </p>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Key Features</h2>
       <ul class="features-list">
-        <li><strong>Customizable Mouse Gestures:</strong> Execute actions by moving the mouse in four directions while
-          holding the right button</li>
-        <li><strong>Rocker Gestures:</strong> Perform quick actions by clicking one mouse button while holding the other
-          (e.g., Right + Left for Back)</li>
-        <li><strong>Visual Gesture Trails:</strong> Customizable gesture trails with adjustable color and width</li>
-        <li><strong>Comprehensive Actions:</strong> Map gestures to New Tab, Close Tab, Reload, Back/Forward, Scroll to
-          Top/Bottom, and more</li>
-        <li><strong>Fast and Responsive:</strong> Instant gesture recognition with smooth, lightweight performance</li>
-        <li><strong>Works Everywhere:</strong> Functions on all websites (except restricted Chrome/Web Store pages)</li>
-        <li><strong>Dark/Light Themes:</strong> A clean options interface that respects your system's theme preferences
-        </li>
-        <li><strong>Privacy Focused:</strong> All processing happens locally; no data ever leaves your machine</li>
-        <li><strong>Manifest V3:</strong> Built on the latest extension standards for security and performance</li>
+        <li><span><strong>Right-Click Mouse Gestures:</strong> Hold the right button and flick in a direction to trigger your chosen browser or scroll action.</span></li>
+        <li><span><strong>Optional Rocker Gestures:</strong> Enable Opera-style rocker clicks (hold one button and click the other) to step back or forward quickly.</span></li>
+        <li><span><strong>Customizable Visual Trails:</strong> Optionally draw a colored trail while dragging, with adjustable color and line width.</span></li>
+        <li><span><strong>Live Settings Updates:</strong> Edits made in the toolbar popup or Options page apply immediately to already-open pages without needing a refresh.</span></li>
+        <li><span><strong>Editable-Field &amp; Window-Switch Safe:</strong> Skips gestures while typing in editable inputs and clears trails cleanly if a button release happens outside the window.</span></li>
+        <li><span><strong>Light &amp; Dark Themes:</strong> Clean toolbar popup and Options UI matching your chosen theme.</span></li>
       </ul>
-    </section>
-
-    <section class="content-section">
-      <h2 class="section-heading">Supported Gestures</h2>
-      <p>
-        <strong>Default Gesture Actions:</strong>
-      </p>
-      <ul style="margin-left: 2rem; color: var(--text-secondary);">
-        <li><strong>Mouse Left:</strong> History Back (configurable)</li>
-        <li><strong>Mouse Right:</strong> History Forward (configurable)</li>
-        <li><strong>Mouse Up:</strong> Open New Tab (configurable)</li>
-        <li><strong>Mouse Down:</strong> Close Current Tab (configurable)</li>
-      </ul>
-      <p style="margin-top: 1.5rem;">
-        All gestures can be customized through the options page. Available actions include: Open New Tab, Close Current
-        Tab, History Back, History Forward, Reload, Scroll to Top, Scroll to Bottom, and more.
-      </p>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Screenshots</h2>
-      <div class="screenshot-placeholder">
-        <div class="screenshot-placeholder-icon">📸</div>
-        <h3 class="screenshot-placeholder-title">Screenshots Coming Soon</h3>
-        <p class="screenshot-placeholder-text">
-          Preview images will be added shortly to showcase the gesture trails and configuration options.
-        </p>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sgestures/01-flick-back.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sgestures/01-flick-back.png" alt="sGestures — Hold the right button and flick left to navigate back." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Hold the right button and flick left to navigate back.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sgestures/02-gesture-settings.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sgestures/02-gesture-settings.png" alt="sGestures — Map each gesture direction to an action right from the toolbar popup." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Map each gesture direction to an action right from the toolbar popup.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sgestures/03-flick-top.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sgestures/03-flick-top.png" alt="sGestures — Use a flick gesture to jump back to the top of a long article." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Use a flick gesture to jump back to the top of a long article.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sgestures/04-rocker.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sgestures/04-rocker.png" alt="sGestures — Optional rocker clicks step back or forward without dragging." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Optional rocker clicks step back or forward without dragging.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -160,31 +165,26 @@
         <div class="installation-method">
           <h3>Option 2: Install from Source (Developer Mode)</h3>
           <ol>
-            <li>Download or clone the repository from <a href="https://github.com/luisf371/sGestures"
-                target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li>Open Chrome and navigate to <code>chrome://extensions/</code></li>
-            <li>Enable <strong>"Developer mode"</strong> using the toggle in the top right corner</li>
-            <li>Click <strong>"Load unpacked"</strong></li>
-            <li>Select the directory where you downloaded/cloned the extension</li>
-            <li>Click the extension icon to access options and configure your gestures</li>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sGesture</code> folder.</li>
           </ol>
         </div>
+        
       </div>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">How to Use</h2>
       <p>
-        <strong>1. Performing a Gesture:</strong> Click and hold your mouse button (typically right-click), then move
-        the mouse in the desired direction. Release the button to execute the action.
+        <strong>1. Perform a Gesture:</strong> Hold the right mouse button on any normal webpage, flick in a direction (for example left for Back), and release.
       </p>
       <p>
-        <strong>2. Customize Settings:</strong> Click the extension icon in your toolbar to access the options page
-        where you can configure gesture actions, trail colors, and enable/disable features.
+        <strong>2. Customize Mappings:</strong> Click the sGestures toolbar icon to remap directions, enable trails or rocker clicks, and pick your trail color.
       </p>
       <p>
-        <strong>3. Visual Feedback:</strong> When gesture trails are enabled, you'll see a colored line following your
-        mouse movement, helping you visualize the gesture.
+        <strong>3. Restricted Pages:</strong> Like all Chrome extensions, gestures cannot run on Chrome internal pages (<code>chrome://</code>) or the Chrome Web Store.
       </p>
     </section>
 
@@ -192,34 +192,31 @@
       <h2 class="section-heading">Privacy Policy</h2>
       <div class="privacy-grid">
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🛡️</span> Data Collection</h3>
-          <p>sGestures does <strong>not</strong> collect, store, or transmit any personal data.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
+          <p>sGestures does <strong>not</strong> collect, log, or transmit your browsing activity or mouse movements.</p>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">💾</span> Storage</h3>
-          <p>
-            Gesture mappings and trail preferences are stored using Chrome's sync storage API. This data:
-          </p>
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>Gesture mappings, trail colors, and toggle states are saved locally via <code>chrome.storage.local</code>:</p>
           <ul>
-            <li>Never leaves your browser/Google account</li>
-            <li>Is only used to remember settings</li>
-            <li>Can be cleared by uninstalling</li>
+            <li>Never leaves your device</li>
+            <li>Used strictly to remember your gesture configuration and theme</li>
+            <li>Cleared automatically if you uninstall the extension</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🔒</span> Permissions</h3>
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
           <ul>
-            <li><strong>tabs:</strong> Execute navigation commands</li>
-            <li><strong>storage:</strong> Save custom configurations</li>
-            <li><strong>activeTab:</strong> Detect gestures on current page</li>
-            <li><strong>sessions:</strong> Re-open closed tabs</li>
+            <li><strong>storage:</strong> Save gesture mappings, trail settings, and theme locally</li>
+            <li><strong>sessions:</strong> Support the "Reopen closed tab" gesture action</li>
+            <li><strong>Content script (&lt;all_urls&gt;):</strong> Listen for right-button mouse gestures on webpages you visit</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🚫</span> Third Parties</h3>
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
           <p>No third-party services, analytics, or tracking of any kind.</p>
         </div>
       </div>
@@ -230,7 +227,7 @@
       <table class="technical-table">
         <tr>
           <td>Version</td>
-          <td>1.0.0</td>
+          <td>1.3.1</td>
         </tr>
         <tr>
           <td>Manifest Version</td>
@@ -238,25 +235,31 @@
         </tr>
         <tr>
           <td>Permissions</td>
-          <td>tabs, storage, activeTab, sessions</td>
+          <td>storage, sessions</td>
+        </tr>
+        <tr>
+          <td>Content Script Matches</td>
+          <td>&lt;all_urls&gt; (all frames)</td>
+        </tr>
+        <tr>
+          <td>Languages</td>
+          <td>English, Spanish, French, Japanese, Portuguese (Brazil), Chinese (Simplified)</td>
         </tr>
         <tr>
           <td>Type</td>
           <td>Original</td>
         </tr>
         <tr>
-          <td>Status</td>
-          <td>Active (v1.0.0)</td>
+          <td>License</td>
+          <td>MIT</td>
         </tr>
       </table>
     </section>
 
     <footer class="extension-footer">
-      <a href="https://github.com/luisf371/sGestures" target="_blank" rel="noopener noreferrer">View Source
-        Code</a>
-      <a href="https://github.com/luisf371/sGestures/issues" target="_blank" rel="noopener noreferrer">Report
-        Issues</a>
-      <a href="../">← Back to Portfolio</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sGesture" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
     </footer>
 
   </main>
@@ -265,10 +268,10 @@
     <div class="container">
       <div class="footer-content">
         <ul class="footer-links">
-          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank"
-              rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
           <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
-          <li><a href="#" class="footer-link">Privacy</a></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
         </ul>
         <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
       </div>

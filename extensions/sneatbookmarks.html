@@ -8,10 +8,23 @@
     content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 
   <title>sNeatBookmarks - Chrome Extension | tekky.cc</title>
-  <meta name="description"
-    content="Elegant tree-style bookmark management with a clean popup interface, custom themes, and enhanced user controls. Modernized fork of Neat Bookmarks.">
+  <meta name="description" content="Tree-style bookmark management popup with instant search, address-bar lookup (*), theme presets, and custom CSS support.">
 
-  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/sneatbookmarks.html">
+  <meta property="og:title" content="sNeatBookmarks - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="Tree-style bookmark management popup with instant search, address-bar lookup (*), theme presets, and custom CSS support.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/sneatbookmarks/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/sneatbookmarks.html">
+  <meta property="twitter:title" content="sNeatBookmarks - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="Tree-style bookmark management popup with instant search, address-bar lookup (*), theme presets, and custom CSS support.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/sneatbookmarks/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/extension.css">
   <link rel="canonical" href="https://tekky.cc/extensions/sneatbookmarks.html">
@@ -19,19 +32,21 @@
 
 <body>
 
-  <!-- Navigation -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <nav class="nav">
     <div class="nav-container">
-      <a href="../" class="nav-brand">tekky.cc</a>
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span class="nav-toggle-icon"></span>
       </button>
       <ul class="nav-links">
         <li><a href="../#extensions" class="nav-link">Extensions</a></li>
         <li><a href="../#applications" class="nav-link">Applications</a></li>
-        <li><a href="../blog/" class="nav-link">Blog</a></li>
-        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank"
-            rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="../#contact" class="nav-link">Contact</a></li>
         <li>
           <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
@@ -55,28 +70,27 @@
     </div>
   </nav>
 
-  <!-- Extension Header -->
   <header class="extension-header">
     <div class="container">
-      <a href="/" class="back-link">Back to Extensions</a>
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
 
       <div class="extension-header-content">
-        <img src="../assets/images/icons/sneatbookmarks.png" alt="sNeatBookmarks icon" class="extension-header-icon">
+        <img src="../assets/images/icons/sneatbookmarks.png" alt="sNeatBookmarks icon" class="extension-header-icon" width="112" height="112">
 
         <div class="extension-header-info">
           <h1 class="extension-title">sNeatBookmarks</h1>
-          <p class="extension-tagline">Streamlined tree-style bookmark management</p>
+          <p class="extension-tagline">Your bookmarks, in one neat tree.</p>
 
           <div class="extension-meta">
             <span class="tag tag-primary">Productivity</span>
             <span class="tag">Bookmarks</span>
             <span class="tag">Fork</span>
             <span class="tag">Manifest V3</span>
+            <span class="tag">v1.4</span>
           </div>
 
           <div class="extension-actions">
-            <a href="https://github.com/luisf371/sNeatBookmarks" class="btn btn-primary" target="_blank"
-              rel="noopener noreferrer">View on GitHub</a>
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sNeatBookmarks" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
             <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
           </div>
         </div>
@@ -84,60 +98,68 @@
     </div>
   </header>
 
-  <!-- Extension Content -->
-  <main class="extension-content">
+  <main id="main-content" class="extension-content" tabindex="-1">
 
-    <!-- Overview Section -->
     <section class="content-section">
+      <img src="../assets/images/extensions/sneatbookmarks/marquee.png" alt="sNeatBookmarks feature banner" class="extension-banner" width="1400" height="560">
       <h2 class="section-heading">Overview</h2>
       <p>
-        sNeatBookmarks is a refined fork of the popular <a href="https://github.com/cheeaun/neat-bookmarks"
-          target="_blank" rel="noopener noreferrer">Neat Bookmarks</a> extension by Lim Chee Aun. It provides a clean
-        and efficient way to navigate your Chrome bookmarks through an elegant tree-style popup interface.
+        sNeatBookmarks is a modernized Manifest V3 fork of <a href="https://github.com/cheeaun/neat-bookmarks" target="_blank" rel="noopener noreferrer">Neat Bookmarks</a> by Lim Chee Aun. It gives you fast, tree-style access to all your Chrome bookmarks inside a compact popup.
       </p>
       <p>
-        The extension features a resizable popup window that displays your bookmarks in a hierarchical tree structure,
-        making it easy to browse through folders and quickly access your saved pages. With built-in search functionality
-        and keyboard shortcuts, managing your bookmarks has never been more efficient.
-      </p>
-      <p>
-        This fork maintains the minimal, fast performance of the original while ensuring compatibility with Manifest V3
-        and modern Chrome standards.
+        Open nested folders in place, quick-save the active tab into any folder, search bookmarks as you type (or from Chrome’s address bar with <code>*</code>), and customize the look with built-in theme presets or your own CSS.
       </p>
     </section>
 
-    <!-- Features Section -->
     <section class="content-section">
       <h2 class="section-heading">Key Features</h2>
       <ul class="features-list">
-        <li><strong>Tree-Style Navigation:</strong> Browse your bookmarks in a familiar, organized folder structure</li>
-        <li><strong>Instant Search:</strong> Quickly locate bookmarks and folders with a responsive search bar</li>
-        <li><strong>Custom Themes:</strong> Choose from presets like Light, Modern, Dark, Neon, and Vintage, or apply
-          custom CSS</li>
-        <li><strong>State Persistence:</strong> Automatically remembers your scroll position and open folders across
-          sessions</li>
-        <li><strong>Batch Opening:</strong> Open all bookmarks in a folder simultaneously with confirmation prompts</li>
-        <li><strong>In-Place Editing:</strong> Edit titles, URLs, and manage folders directly within the popup interface
-        </li>
-        <li><strong>Omnibox Integration:</strong> Type * in the address bar to search bookmarks directly</li>
-        <li><strong>Favicon Display:</strong> See website icons for easy visual identification</li>
-        <li><strong>Manifest V3:</strong> Modern security and performance standards with service worker support</li>
+        <li><span><strong>Tree-Style Navigation:</strong> Browse nested bookmark folders directly inside a clean, resizable popup window.</span></li>
+        <li><span><strong>Instant Search &amp; Omnibox:</strong> Filter bookmarks as you type in the popup, or type <code>*</code> in Chrome’s address bar to search anywhere.</span></li>
+        <li><span><strong>Quick-Save Active Tab:</strong> Click the <code>+</code> control on a folder to save the current tab right where it belongs.</span></li>
+        <li><span><strong>Theme Presets &amp; Custom CSS:</strong> Switch between five built-in popup themes (including Light, Dark, and Neon Night), zoom level, custom toolbar icon, and custom CSS.</span></li>
+        <li><span><strong>Remembered State:</strong> Restores your open folders and scroll position between popup sessions.</span></li>
+        <li><span><strong>In-Place Management:</strong> Edit titles and URLs, drag to reorder, delete items, or open an entire folder in tabs or a new window.</span></li>
+        <li><span><strong>Native Chrome Bookmarks:</strong> Reads and updates Chrome’s built-in bookmark store directly, so Chrome Sync keeps working as usual.</span></li>
       </ul>
     </section>
 
-    <!-- Screenshots Section -->
     <section class="content-section">
       <h2 class="section-heading">Screenshots</h2>
-      <div class="screenshot-placeholder">
-        <div class="screenshot-placeholder-icon">📸</div>
-        <h3 class="screenshot-placeholder-title">Screenshots Coming Soon</h3>
-        <p class="screenshot-placeholder-text">
-          Preview images will be added shortly to showcase the extension's interface and features.
-        </p>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item screenshot-item--wide">
+          <a href="../assets/images/extensions/sneatbookmarks/01-tree.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sneatbookmarks/01-tree.png" alt="sNeatBookmarks — Nested folders open in place with every bookmark and its site icon." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Nested folders open in place with every bookmark and its site icon.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sneatbookmarks/02-search.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sneatbookmarks/02-search.png" alt="sNeatBookmarks — Type in the search box to match bookmarks across folders instantly." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Type in the search box to match bookmarks across folders instantly.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sneatbookmarks/03-quick-save.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sneatbookmarks/03-quick-save.png" alt="sNeatBookmarks — Quick-save the open tab directly into any folder with one click." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Quick-save the open tab directly into any folder with one click.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sneatbookmarks/04-theme.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sneatbookmarks/04-theme.png" alt="sNeatBookmarks — Switch looks with built-in theme presets like Neon Night." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Switch looks with built-in theme presets like Neon Night.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sneatbookmarks/05-options.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sneatbookmarks/05-options.png" alt="sNeatBookmarks — Configure click behavior, remembered state, themes, zoom, and custom icons." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Configure click behavior, remembered state, themes, zoom, and custom icons.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Installation Section -->
     <section class="content-section">
       <h2 class="section-heading">Installation</h2>
 
@@ -150,66 +172,73 @@
         <div class="installation-method">
           <h3>Option 2: Install from Source (Developer Mode)</h3>
           <ol>
-            <li>Download or clone the repository from <a href="https://github.com/luisf371/sNeatBookmarks"
-                target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li>Open Chrome and navigate to <code>chrome://extensions/</code></li>
-            <li>Enable <strong>"Developer mode"</strong> using the toggle in the top right corner</li>
-            <li>Click <strong>"Load unpacked"</strong></li>
-            <li>Select the directory where you downloaded/cloned the extension</li>
-            <li>The extension will now appear in your toolbar and is ready to use!</li>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sNeatBookmarks</code> folder.</li>
           </ol>
-          <p style="margin-top: 1rem;">
-            <strong>Tip:</strong> You can configure a keyboard shortcut by going to
-            <code>chrome://extensions/shortcuts</code> and setting a command for "sNeatBookmarks".
-          </p>
         </div>
+        
       </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">How to Use</h2>
+      <p>
+        <strong>1. Open the Tree:</strong> Click the sNeatBookmarks icon (or bind a shortcut at <code>chrome://extensions/shortcuts</code>) to view your bookmark tree.
+      </p>
+      <p>
+        <strong>2. Search Fast:</strong> Start typing in the popup search bar, or type <code>*</code> followed by a space in Chrome’s address bar.
+      </p>
+      <p>
+        <strong>3. Right-Click to Manage:</strong> Right-click any bookmark or folder to open in new tab/window, edit, delete, or open all bookmarks in a folder.
+      </p>
+      <p>
+        <strong>4. Personalize in Options:</strong> Pick a theme preset, upload a custom icon, or add custom CSS in the Options page.
+      </p>
     </section>
 
     <section class="content-section" id="privacy-policy">
       <h2 class="section-heading">Privacy Policy</h2>
       <div class="privacy-grid">
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🛡️</span> Data Collection</h3>
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
           <p>sNeatBookmarks does <strong>not</strong> collect, store, or transmit any personal data.</p>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">💾</span> Storage</h3>
-          <p>
-            Theme preferences and UI state are stored using Chrome's sync storage API. This data:
-          </p>
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>Theme presets, custom CSS, UI preferences, open-folder state, and optional custom icons are stored locally with <code>chrome.storage.local</code>:</p>
           <ul>
-            <li>Never leaves your browser/Google account</li>
-            <li>Is only used for interface preferences</li>
-            <li>Can be cleared by uninstalling</li>
+            <li>Stays on your local device</li>
+            <li>Only your native Chrome bookmarks sync if you enable Chrome Sync</li>
+            <li>Can be cleared in Options or by uninstalling</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🔒</span> Permissions</h3>
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
           <ul>
-            <li><strong>bookmarks:</strong> Display tree-style interface</li>
-            <li><strong>tabs:</strong> Open bookmarks</li>
-            <li><strong>favicon:</strong> Display website icons</li>
-            <li><strong>storage:</strong> Save settings and themes</li>
+            <li><strong>bookmarks:</strong> Display, search, add, edit, move, and remove your Chrome bookmarks</li>
+            <li><strong>tabs:</strong> Open bookmarks in tabs or windows and quick-save the active tab</li>
+            <li><strong>favicon:</strong> Display website icons beside bookmarks</li>
+            <li><strong>storage:</strong> Save theme presets, UI preferences, and remembered folder state</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🚫</span> Third Parties</h3>
-          <p>No third-party services, analytics, or tracking of any kind.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
+          <p>No third-party services, analytics, or external servers are used.</p>
         </div>
       </div>
     </section>
 
-    <!-- Technical Details Section -->
     <section class="content-section">
       <h2 class="section-heading">Technical Details</h2>
       <table class="technical-table">
         <tr>
           <td>Version</td>
-          <td>1.0.0</td>
+          <td>1.4</td>
         </tr>
         <tr>
           <td>Manifest Version</td>
@@ -220,13 +249,16 @@
           <td>bookmarks, tabs, favicon, storage</td>
         </tr>
         <tr>
-          <td>Type</td>
-          <td>Fork (based on Neat Bookmarks by Lim Chee Aun)</td>
+          <td>Omnibox Keyword</td>
+          <td><code>*</code></td>
         </tr>
         <tr>
-          <td>Original Project</td>
-          <td><a href="https://github.com/cheeaun/neat-bookmarks" target="_blank" rel="noopener noreferrer">Neat
-              Bookmarks</a></td>
+          <td>Languages</td>
+          <td>English, Spanish, French, Japanese, Portuguese (Brazil), Chinese (Simplified)</td>
+        </tr>
+        <tr>
+          <td>Type</td>
+          <td>Fork (based on <a href="https://github.com/cheeaun/neat-bookmarks" target="_blank" rel="noopener noreferrer">Neat Bookmarks</a> by Lim Chee Aun)</td>
         </tr>
         <tr>
           <td>License</td>
@@ -235,26 +267,22 @@
       </table>
     </section>
 
-    <!-- Links Footer -->
     <footer class="extension-footer">
-      <a href="https://github.com/luisf371/sNeatBookmarks" target="_blank" rel="noopener noreferrer">View Source
-        Code</a>
-      <a href="https://github.com/luisf371/sNeatBookmarks/issues" target="_blank" rel="noopener noreferrer">Report
-        Issues</a>
-      <a href="../">← Back to Portfolio</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sNeatBookmarks" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
     </footer>
 
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
         <ul class="footer-links">
-          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank"
-              rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
           <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
-          <li><a href="#" class="footer-link">Privacy</a></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
         </ul>
         <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
       </div>

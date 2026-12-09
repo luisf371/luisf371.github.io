@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>sYoutubePlaylist - Chrome Extension | tekky.cc</title>
+  <meta name="description" content="Organize YouTube subscriptions into custom playlist groups and subgroups, and filter your subscriptions feed directly inside YouTube.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/syoutubeplaylist.html">
+  <meta property="og:title" content="sYoutubePlaylist - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="Organize YouTube subscriptions into custom playlist groups and subgroups, and filter your subscriptions feed directly inside YouTube.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/syoutubeplaylist/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/syoutubeplaylist.html">
+  <meta property="twitter:title" content="sYoutubePlaylist - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="Organize YouTube subscriptions into custom playlist groups and subgroups, and filter your subscriptions feed directly inside YouTube.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/syoutubeplaylist/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/extension.css">
+  <link rel="canonical" href="https://tekky.cc/extensions/syoutubeplaylist.html">
+</head>
+
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle-icon"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../#extensions" class="nav-link">Extensions</a></li>
+        <li><a href="../#applications" class="nav-link">Applications</a></li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="../#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="extension-header">
+    <div class="container">
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
+
+      <div class="extension-header-content">
+        <img src="../assets/images/icons/syoutubeplaylist.png" alt="sYoutubePlaylist icon" class="extension-header-icon" width="112" height="112">
+
+        <div class="extension-header-info">
+          <h1 class="extension-title">sYoutubePlaylist</h1>
+          <p class="extension-tagline">Subscriptions, organized.</p>
+
+          <div class="extension-meta">
+            <span class="tag tag-primary">YouTube</span>
+            <span class="tag">Productivity</span>
+            <span class="tag tag-success">Original</span>
+            <span class="tag">Manifest V3</span>
+            <span class="tag">v0.7</span>
+          </div>
+
+          <div class="extension-actions">
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sYoutubeOrganizer" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="extension-content" tabindex="-1">
+
+    <section class="content-section">
+      <img src="../assets/images/extensions/syoutubeplaylist/marquee.png" alt="sYoutubePlaylist feature banner" class="extension-banner" width="1400" height="560">
+      <h2 class="section-heading">Overview</h2>
+      <p>
+        sYoutubePlaylist adds lightweight channel organization directly inside YouTube without interrupting how you already browse.
+      </p>
+      <p>
+        Group subscribed channels into top-level playlists and nested subgroups, filter your <code>/feed/subscriptions</code> grid in place, and file channels into playlists right from channel pages, watch pages, or the <code>/feed/channels</code> list.
+      </p>
+      <p>
+        Everything lives locally in your browser with no Google account OAuth, external APIs, or third-party servers.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Key Features</h2>
+      <ul class="features-list">
+        <li><span><strong>Groups and Subgroups:</strong> Create top-level playlist families and nested subgroups, drag to reorder playlists, and browse uncategorized subscribed channels.</span></li>
+        <li><span><strong>Subscriptions Feed Filter Bar:</strong> Filter <code>/feed/subscriptions</code> directly inside YouTube with include/exclude toggles, sole selection (<code>Ctrl</code>/<code>Command</code> + click), and subgroup carets.</span></li>
+        <li><span><strong>Saved Filter Preferences:</strong> Restore your preferred feed filter automatically when opening a tab, while keeping live adjustments intact during YouTube navigation.</span></li>
+        <li><span><strong>In-Place Quick-Add:</strong> Assign or create playlists right beside YouTube’s subscribe controls on channel pages, watch pages, and <code>/feed/channels</code>.</span></li>
+        <li><span><strong>Case-Insensitive @handle Matching:</strong> Channels match cleanly by normalized <code>@handle</code>, including merging duplicates on import.</span></li>
+        <li><span><strong>Import and Export:</strong> Back up and restore your playlists and assignments locally as JSON.</span></li>
+        <li><span><strong>Multi-Language UI:</strong> Localized in six languages with dark-native styling that blends into YouTube.</span></li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Screenshots</h2>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item screenshot-item--wide">
+          <a href="../assets/images/extensions/syoutubeplaylist/01-hero.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/syoutubeplaylist/01-hero.png" alt="sYoutubePlaylist — Filter subscription groups directly above the YouTube feed." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Filter subscription groups directly above the YouTube feed.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/syoutubeplaylist/02-primary-result.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/syoutubeplaylist/02-primary-result.png" alt="sYoutubePlaylist — Focus the subscriptions feed on a single playlist or subgroup." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Focus the subscriptions feed on a single playlist or subgroup.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/syoutubeplaylist/03-quick-add-picker.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/syoutubeplaylist/03-quick-add-picker.png" alt="sYoutubePlaylist — Choose a playlist or subgroup right from the channel header." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Choose a playlist or subgroup right from the channel header.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/syoutubeplaylist/04-quick-add-result.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/syoutubeplaylist/04-quick-add-result.png" alt="sYoutubePlaylist — File a subscribed channel in place and see the assignment badge update." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">File a subscribed channel in place and see the assignment badge update.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/syoutubeplaylist/05-organized-view.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/syoutubeplaylist/05-organized-view.png" alt="sYoutubePlaylist — Manage playlist families, subgroups, and assignments in Options." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Manage playlist families, subgroups, and assignments in Options.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Installation</h2>
+
+      <div class="installation-methods">
+        <div class="installation-method">
+          <h3>Option 1: Chrome Web Store (Coming Soon)</h3>
+          <p>This extension will be available on the Chrome Web Store soon. Check back for updates!</p>
+        </div>
+
+        <div class="installation-method">
+          <h3>Option 2: Install from Source (Developer Mode)</h3>
+          <ol>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sYoutubeOrganizer</code> folder.</li>
+          </ol>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">How to Use</h2>
+      <p>
+        <strong>1. Create Playlists:</strong> Click the extension icon to open the Options page and create top-level groups or subgroups, or add them inline from YouTube.
+      </p>
+      <p>
+        <strong>2. Assign Channels:</strong> Visit a channel page, video watch page, or <code>youtube.com/feed/channels</code> and click the <strong>+ Playlist</strong> button to check groups.
+      </p>
+      <p>
+        <strong>3. Filter Your Feed:</strong> Open <code>youtube.com/feed/subscriptions</code> and click chips in the filter bar to include, exclude, or solo (<code>Ctrl</code>/<code>Command</code> + click) groups.
+      </p>
+      <p>
+        <strong>4. Back Up Locally:</strong> Use Export and Import in Options to back up or merge your channel assignments.
+      </p>
+    </section>
+
+    <section class="content-section" id="privacy-policy">
+      <h2 class="section-heading">Privacy Policy</h2>
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
+          <p>sYoutubePlaylist does <strong>not</strong> collect, transmit, or share your YouTube viewing history or subscription data.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>Playlists, channel assignments, UI state, and filter preferences are saved locally via <code>chrome.storage.local</code>:</p>
+          <ul>
+            <li>Stored entirely in your local browser profile</li>
+            <li>No Google OAuth sign-in or YouTube Data API key required</li>
+            <li>Can be exported, reset in Options, or removed by uninstalling</li>
+          </ul>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
+          <ul>
+            <li><strong>storage:</strong> Save playlists, channel assignments, and filter preferences locally</li>
+            <li><strong>https://www.youtube.com/*:</strong> Render the subscriptions filter bar and quick-add buttons inside YouTube</li>
+          </ul>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
+          <p>No third-party services, analytics, or external servers are used.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Technical Details</h2>
+      <table class="technical-table">
+        <tr>
+          <td>Version</td>
+          <td>0.7</td>
+        </tr>
+        <tr>
+          <td>Manifest Version</td>
+          <td>V3</td>
+        </tr>
+        <tr>
+          <td>Minimum Chrome Version</td>
+          <td>120</td>
+        </tr>
+        <tr>
+          <td>Permissions</td>
+          <td>storage</td>
+        </tr>
+        <tr>
+          <td>Host Access</td>
+          <td>https://www.youtube.com/*</td>
+        </tr>
+        <tr>
+          <td>Languages</td>
+          <td>English, Spanish, French, Japanese, Portuguese (Brazil), Chinese (Simplified)</td>
+        </tr>
+        <tr>
+          <td>Type</td>
+          <td>Original</td>
+        </tr>
+      </table>
+    </section>
+
+    <footer class="extension-footer">
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sYoutubeOrganizer" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
+    </footer>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <ul class="footer-links">
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
+          <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
+        </ul>
+        <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

@@ -8,10 +8,23 @@
     content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 
   <title>sTabControl - Chrome Extension | tekky.cc</title>
-  <meta name="description"
-    content="Advanced tab management for power users. Organize, group, and automate tab operations to keep your browser clean and efficient.">
+  <meta name="description" content="Control where new tabs open, choose which tab gets focused when closing one, and prevent duplicate tabs automatically.">
 
-  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/stabcontrol.html">
+  <meta property="og:title" content="sTabControl - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="Control where new tabs open, choose which tab gets focused when closing one, and prevent duplicate tabs automatically.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/stabcontrol/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/stabcontrol.html">
+  <meta property="twitter:title" content="sTabControl - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="Control where new tabs open, choose which tab gets focused when closing one, and prevent duplicate tabs automatically.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/stabcontrol/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/extension.css">
   <link rel="canonical" href="https://tekky.cc/extensions/stabcontrol.html">
@@ -19,18 +32,21 @@
 
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <nav class="nav">
     <div class="nav-container">
-      <a href="../" class="nav-brand">tekky.cc</a>
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span class="nav-toggle-icon"></span>
       </button>
       <ul class="nav-links">
         <li><a href="../#extensions" class="nav-link">Extensions</a></li>
         <li><a href="../#applications" class="nav-link">Applications</a></li>
-        <li><a href="../blog/" class="nav-link">Blog</a></li>
-        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank"
-            rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="../#contact" class="nav-link">Contact</a></li>
         <li>
           <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
@@ -56,98 +72,84 @@
 
   <header class="extension-header">
     <div class="container">
-      <a href="/" class="back-link">Back to Extensions</a>
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
 
       <div class="extension-header-content">
-        <img src="../assets/images/icons/stabcontrol.png" alt="sTabControl icon" class="extension-header-icon">
+        <img src="../assets/images/icons/stabcontrol.png" alt="sTabControl icon" class="extension-header-icon" width="112" height="112">
 
         <div class="extension-header-info">
           <h1 class="extension-title">sTabControl</h1>
-          <p class="extension-tagline">Advanced tab management for power users</p>
+          <p class="extension-tagline">Tabs that go where you want them.</p>
 
           <div class="extension-meta">
             <span class="tag tag-primary">Productivity</span>
             <span class="tag">Tabs</span>
             <span class="tag tag-success">Original</span>
             <span class="tag">Manifest V3</span>
+            <span class="tag">v1.5</span>
           </div>
 
           <div class="extension-actions">
-            <a href="https://github.com/luisf371/sTabControl" class="btn btn-primary" target="_blank"
-              rel="noopener noreferrer">View on GitHub</a>
-            <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sTabControl" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a href="https://chromewebstore.google.com/detail/hblpjefcbinlhnbjlimmnmjldbobgcfc" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="extension-content">
+  <main id="main-content" class="extension-content" tabindex="-1">
 
     <section class="content-section">
+      <img src="../assets/images/extensions/stabcontrol/marquee.png" alt="sTabControl feature banner" class="extension-banner" width="1400" height="560">
       <h2 class="section-heading">Overview</h2>
       <p>
-        sTabControl (Simple Tab Control) is an advanced tab management extension designed for power users who work with
-        many tabs simultaneously. If you find yourself drowning in open tabs or spending too much time organizing them
-        manually, this extension is for you.
+        sTabControl gives you predictable control over Chrome’s tab bar. Instead of losing track of tabs opening at the far end of the strip or accidentally opening five copies of the same page, set simple rules once and let the background service worker handle the rest.
       </p>
       <p>
-        The extension provides powerful tools to organize, group, search, and automate tab operations. Whether you need
-        to close duplicate tabs, group related pages, save sessions for later, or set up automation rules, sTabControl
-        gives you fine-grained control over your browsing environment.
-      </p>
-      <p>
-        Built with performance in mind, sTabControl helps reduce browser memory usage by making it easy to close unused
-        tabs and manage your workspace efficiently.
+        Choose where new tabs land (start, end, or right beside your current tab), whether they load in the foreground or background, which tab receives focus after you close one, and how duplicate HTTP/HTTPS tabs are handled.
       </p>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Key Features</h2>
       <ul class="features-list">
-        <li><strong>Intelligent Positioning:</strong> Automatically place new tabs at the beginning, end, or relative to
-          your current tab</li>
-        <li><strong>Smart Focus Transition:</strong> Define exactly which tab gains focus after you close the current
-          one</li>
-        <li><strong>Background Loading:</strong> Choose whether to open new tabs in the foreground or keep them in the
-          background</li>
-        <li><strong>Duplicate Prevention:</strong> Intelligently prevent multiple tabs of the same URL while allowing
-          manual duplication</li>
-        <li><strong>Personalized UI:</strong> Toggle between Dark and Light themes to match your system or preference
-        </li>
-        <li><strong>Lightweight:</strong> Uses a Manifest V3 Service Worker that consumes minimal resources</li>
-        <li><strong>Customizable Actions:</strong> Configure behaviors for both tab creation and closure events</li>
-        <li><strong>Privacy Focused:</strong> No data collection; all settings stay in your browser's storage</li>
+        <li><span><strong>New-Tab Placement:</strong> Open new tabs at the beginning, end, left, or right of your current tab.</span></li>
+        <li><span><strong>Post-Close Focus Control:</strong> Decide which tab becomes active after closing a tab, including returning to the last-used tab.</span></li>
+        <li><span><strong>Foreground / Background Loading:</strong> Control whether newly opened tabs switch focus immediately or load quietly in the background.</span></li>
+        <li><span><strong>Duplicate-Tab Prevention:</strong> Automatically detects duplicate HTTP/HTTPS tabs and focuses or teleports the existing tab while still allowing manual "Duplicate tab" actions.</span></li>
+        <li><span><strong>Incognito-Aware Isolation:</strong> Respects incognito window boundaries when matching duplicate tabs.</span></li>
+        <li><span><strong>Quick Toolbar Popup:</strong> Adjust all tab rules straight from the extension icon popup with light and dark theme support.</span></li>
       </ul>
     </section>
 
     <section class="content-section">
-      <h2 class="section-heading">Use Cases</h2>
-      <p>
-        <strong>For Researchers:</strong> Group tabs by research topic, save sessions for different projects, and
-        quickly close irrelevant tabs.
-      </p>
-      <p>
-        <strong>For Developers:</strong> Organize documentation, Stack Overflow, and GitHub tabs. Create session presets
-        for different projects.
-      </p>
-      <p>
-        <strong>For Students:</strong> Manage course materials, research papers, and assignment tabs. Save sessions for
-        different subjects.
-      </p>
-      <p>
-        <strong>For Multitaskers:</strong> Switch between work, personal, and hobby tab groups without losing context.
-      </p>
-    </section>
-
-    <section class="content-section">
       <h2 class="section-heading">Screenshots</h2>
-      <div class="screenshot-placeholder">
-        <div class="screenshot-placeholder-icon">📸</div>
-        <h3 class="screenshot-placeholder-title">Screenshots Coming Soon</h3>
-        <p class="screenshot-placeholder-text">
-          Preview images will be added shortly to showcase the tab management interface and features.
-        </p>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/stabcontrol/01-settings.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/stabcontrol/01-settings.png" alt="sTabControl — Configure new-tab placement, duplicate handling, and post-close focus in one compact popup." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Configure new-tab placement, duplicate handling, and post-close focus in one compact popup.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/stabcontrol/02-next-to-current.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/stabcontrol/02-next-to-current.png" alt="sTabControl — New tabs open right beside your active tab instead of at the end of the strip." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">New tabs open right beside your active tab instead of at the end of the strip.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/stabcontrol/03-no-duplicates.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/stabcontrol/03-no-duplicates.png" alt="sTabControl — Reopening an already-open URL brings your existing tab over without creating a duplicate." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Reopening an already-open URL brings your existing tab over without creating a duplicate.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/stabcontrol/04-last-used.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/stabcontrol/04-last-used.png" alt="sTabControl — Closing a tab jumps straight back to the tab you used last." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Closing a tab jumps straight back to the tab you used last.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -156,45 +158,33 @@
 
       <div class="installation-methods">
         <div class="installation-method">
-          <h3>Option 1: Chrome Web Store (Coming Soon)</h3>
-          <p>This extension will be available on the Chrome Web Store soon. Check back for updates!</p>
+          <h3>Option 1: Chrome Web Store</h3>
+          <p>Install directly from the <a href="https://chromewebstore.google.com/detail/hblpjefcbinlhnbjlimmnmjldbobgcfc" target="_blank" rel="noopener noreferrer">sTabControl Chrome Web Store listing</a>.</p>
         </div>
 
         <div class="installation-method">
           <h3>Option 2: Install from Source (Developer Mode)</h3>
           <ol>
-            <li>Download or clone the repository from <a href="https://github.com/luisf371/sTabControl"
-                target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li>Open Chrome and navigate to <code>chrome://extensions/</code></li>
-            <li>Enable <strong>"Developer mode"</strong> using the toggle in the top right corner</li>
-            <li>Click <strong>"Load unpacked"</strong></li>
-            <li>Select the directory where you downloaded/cloned the extension</li>
-            <li>Click the extension icon to access the tab management interface</li>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sTabControl</code> folder.</li>
           </ol>
         </div>
+        
       </div>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">How to Use</h2>
       <p>
-        <strong>1. Open Interface:</strong> Click the sTabControl icon in your toolbar to open the tab management panel.
+        <strong>1. Open the Popup:</strong> Click the sTabControl icon in Chrome’s toolbar to open the settings controls.
       </p>
       <p>
-        <strong>2. View Tabs:</strong> See all your open tabs organized in a clean list with options to filter, search,
-        and sort.
+        <strong>2. Pick Your Rules:</strong> Choose new-tab position, foreground/background behavior, close-tab focus order, and duplicate prevention mode.
       </p>
       <p>
-        <strong>3. Perform Actions:</strong> Select tabs using checkboxes, then choose an action: close, pin, mute,
-        group, or move to a new window.
-      </p>
-      <p>
-        <strong>4. Save Sessions:</strong> Click "Save Session" to save your current tab arrangement. Load it later to
-        restore your workspace.
-      </p>
-      <p>
-        <strong>5. Configure Rules:</strong> Access the options page to set up automation rules and customize the
-        extension's behavior.
+        <strong>3. Browse Normally:</strong> Rules run automatically in the background whenever you open, navigate, or close tabs.
       </p>
     </section>
 
@@ -202,35 +192,32 @@
       <h2 class="section-heading">Privacy Policy</h2>
       <div class="privacy-grid">
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🛡️</span> Data Collection</h3>
-          <p>sTabControl does <strong>not</strong> collect, store, or transmit any personal data. Your browsing activity stays on your device.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
+          <p>sTabControl does <strong>not</strong> collect, store, or transmit your browsing history or open URLs.</p>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">💾</span> Storage</h3>
-          <p>
-            Preferences (tab position, close behavior, theme) are stored using Chrome's sync storage API. This data:
-          </p>
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>Your tab behavior rules are stored in <code>chrome.storage.sync</code> and your theme choice in <code>chrome.storage.local</code>:</p>
           <ul>
-            <li>Never leaves your browser/Google account</li>
-            <li>Is only used to remember your settings</li>
-            <li>Can be cleared by uninstalling</li>
+            <li>Tab rules sync across Chrome profiles only when Chrome Sync is enabled</li>
+            <li>No URLs or tab titles are ever sent to external servers</li>
+            <li>Cleared automatically when you uninstall the extension</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🔒</span> Permissions</h3>
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
           <ul>
-            <li><strong>tabs:</strong> Reorder and focus tabs based on rules</li>
-            <li><strong>storage:</strong> Save custom preferences</li>
-            <li><strong>webNavigation:</strong> Detect duplicate URLs</li>
-            <li><strong>scripting:</strong> Apply automation behaviors</li>
+            <li><strong>tabs:</strong> Move, activate, and close duplicate tabs according to your rules</li>
+            <li><strong>storage:</strong> Save your tab rules and theme preference</li>
+            <li><strong>webNavigation:</strong> Detect committed navigations for accurate duplicate checks</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🚫</span> Third Parties</h3>
-          <p>No third-party services, analytics, or tracking of any kind are used in this extension.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
+          <p>No third-party services, analytics, or external servers are used.</p>
         </div>
       </div>
     </section>
@@ -240,7 +227,7 @@
       <table class="technical-table">
         <tr>
           <td>Version</td>
-          <td>1.0.0</td>
+          <td>1.5</td>
         </tr>
         <tr>
           <td>Manifest Version</td>
@@ -248,25 +235,27 @@
         </tr>
         <tr>
           <td>Permissions</td>
-          <td>tabs, storage, webNavigation, scripting</td>
+          <td>storage, tabs, webNavigation</td>
+        </tr>
+        <tr>
+          <td>Languages</td>
+          <td>English, Spanish, French, Japanese, Portuguese (Brazil), Chinese (Simplified)</td>
         </tr>
         <tr>
           <td>Type</td>
           <td>Original</td>
         </tr>
         <tr>
-          <td>Status</td>
-          <td>Active (v1.0.0)</td>
+          <td>License</td>
+          <td>MIT</td>
         </tr>
       </table>
     </section>
 
     <footer class="extension-footer">
-      <a href="https://github.com/luisf371/sTabControl" target="_blank" rel="noopener noreferrer">View Source
-        Code</a>
-      <a href="https://github.com/luisf371/sTabControl/issues" target="_blank" rel="noopener noreferrer">Report
-        Issues</a>
-      <a href="../">← Back to Portfolio</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sTabControl" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
     </footer>
 
   </main>
@@ -275,10 +264,10 @@
     <div class="container">
       <div class="footer-content">
         <ul class="footer-links">
-          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank"
-              rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
           <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
-          <li><a href="#" class="footer-link">Privacy</a></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
         </ul>
         <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
       </div>

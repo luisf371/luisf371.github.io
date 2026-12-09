@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>sRedditHighlighter - Chrome Extension | tekky.cc</title>
+  <meta name="description" content="Highlights new comments posted since your last visit to a Reddit thread across old, new, and sh.reddit.com layouts.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/sreddithighlighter.html">
+  <meta property="og:title" content="sRedditHighlighter - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="Highlights new comments posted since your last visit to a Reddit thread across old, new, and sh.reddit.com layouts.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/sreddithighlighter/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/sreddithighlighter.html">
+  <meta property="twitter:title" content="sRedditHighlighter - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="Highlights new comments posted since your last visit to a Reddit thread across old, new, and sh.reddit.com layouts.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/sreddithighlighter/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/extension.css">
+  <link rel="canonical" href="https://tekky.cc/extensions/sreddithighlighter.html">
+</head>
+
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle-icon"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../#extensions" class="nav-link">Extensions</a></li>
+        <li><a href="../#applications" class="nav-link">Applications</a></li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="../#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="extension-header">
+    <div class="container">
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
+
+      <div class="extension-header-content">
+        <img src="../assets/images/icons/sreddithighlighter.png" alt="sRedditHighlighter icon" class="extension-header-icon" width="112" height="112">
+
+        <div class="extension-header-info">
+          <h1 class="extension-title">sRedditHighlighter</h1>
+          <p class="extension-tagline">Never lose track of a conversation.</p>
+
+          <div class="extension-meta">
+            <span class="tag tag-primary">Reddit</span>
+            <span class="tag">Reading</span>
+            <span class="tag tag-success">Original</span>
+            <span class="tag">Manifest V3</span>
+            <span class="tag">v1.5.1</span>
+          </div>
+
+          <div class="extension-actions">
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sRedditHighlighter" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="extension-content" tabindex="-1">
+
+    <section class="content-section">
+      <img src="../assets/images/extensions/sreddithighlighter/marquee.png" alt="sRedditHighlighter feature banner" class="extension-banner" width="1400" height="560">
+      <h2 class="section-heading">Overview</h2>
+      <p>
+        When you revisit an active Reddit discussion, finding what was posted since your last visit means rereading dozens of old replies. sRedditHighlighter tracks your last visit per thread and highlights every comment added after that checkpoint.
+      </p>
+      <p>
+        It works across <code>www.reddit.com</code>, <code>old.reddit.com</code>, <code>new.reddit.com</code>, and <code>sh.reddit.com</code>, including single-page navigation between threads.
+      </p>
+      <p>
+        Use <code>W</code> and <code>Q</code> (chosen to avoid conflicts with native Reddit shortcuts and Reddit Enhancement Suite) or click the toolbar icon to jump smoothly from one new comment to the next.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Key Features</h2>
+      <ul class="features-list">
+        <li><span><strong>Automatic Visit Checkpoints:</strong> Saves your visit timestamp when a thread loads so switching tabs or leaving does not erase unread highlights.</span></li>
+        <li><span><strong>All Reddit Layouts:</strong> Supports <code>www.reddit.com</code>, <code>old.reddit.com</code>, <code>new.reddit.com</code>, and <code>sh.reddit.com</code>, including SPA thread navigation.</span></li>
+        <li><span><strong>Looping Navigation (W / Q):</strong> Press <code>W</code> for the next new comment or <code>Q</code> for the previous one. Wraps at both ends and skips collapsed comments.</span></li>
+        <li><span><strong>Toolbar Icon Jump &amp; Count:</strong> Displays the new-comment count badge and jumps to the next new reply when clicked.</span></li>
+        <li><span><strong>Light &amp; Dark Highlight Colors:</strong> Configure separate highlight colors for light and dark themes, follow the system theme, or switch by time of day.</span></li>
+        <li><span><strong>Local-Only History:</strong> Keeps thread timestamps locally in your browser with a one-click Clear History control.</span></li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Screenshots</h2>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sreddithighlighter/01-hero.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sreddithighlighter/01-hero.png" alt="sRedditHighlighter — Comments posted since your last visit are highlighted as soon as the thread opens." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Comments posted since your last visit are highlighted as soon as the thread opens.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sreddithighlighter/02-jump.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sreddithighlighter/02-jump.png" alt="sRedditHighlighter — The toolbar icon, W, and Q move between new comments and wrap around at the end." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">The toolbar icon, W, and Q move between new comments and wrap around at the end.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sreddithighlighter/03-dark-mode.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sreddithighlighter/03-dark-mode.png" alt="sRedditHighlighter — A separate dark highlight color keeps new replies readable on dark themes." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">A separate dark highlight color keeps new replies readable on dark themes.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sreddithighlighter/04-options.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sreddithighlighter/04-options.png" alt="sRedditHighlighter — Choose light and dark highlight colors, follow the system theme, or switch by time of day." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Choose light and dark highlight colors, follow the system theme, or switch by time of day.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Installation</h2>
+
+      <div class="installation-methods">
+        <div class="installation-method">
+          <h3>Option 1: Chrome Web Store (Coming Soon)</h3>
+          <p>This extension will be available on the Chrome Web Store soon. Check back for updates!</p>
+        </div>
+
+        <div class="installation-method">
+          <h3>Option 2: Install from Source (Developer Mode)</h3>
+          <ol>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sRedditHighlighter</code> folder.</li>
+          </ol>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">How to Use</h2>
+      <p>
+        <strong>1. Open Any Reddit Thread:</strong> The first visit saves a local timestamp checkpoint for that thread.
+      </p>
+      <p>
+        <strong>2. Return Later:</strong> New comments posted after your previous visit are highlighted automatically, and the toolbar badge shows the count.
+      </p>
+      <p>
+        <strong>3. Jump Between Replies:</strong> Press <code>W</code> (next) or <code>Q</code> (previous), or click the extension icon in your toolbar.
+      </p>
+      <p>
+        <strong>4. Customize Colors:</strong> Open Options to adjust light and dark highlight colors or clear saved thread history.
+      </p>
+    </section>
+
+    <section class="content-section" id="privacy-policy">
+      <h2 class="section-heading">Privacy Policy</h2>
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
+          <p>sRedditHighlighter does <strong>not</strong> collect, send, or share your Reddit browsing history.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>Thread visit timestamps and highlight preferences are stored locally with <code>chrome.storage.local</code>:</p>
+          <ul>
+            <li>Never leaves your device</li>
+            <li>Stores only thread IDs, visit timestamps, and your color settings</li>
+            <li>Can be cleared at any time in Options or by uninstalling</li>
+          </ul>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
+          <ul>
+            <li><strong>storage:</strong> Save thread visit timestamps and highlight preferences locally</li>
+            <li><strong>Host permissions:</strong> Run the comment highlighter on reddit.com comment threads (www, old, new, sh)</li>
+          </ul>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
+          <p>No third-party services, analytics, or external servers are used.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Technical Details</h2>
+      <table class="technical-table">
+        <tr>
+          <td>Version</td>
+          <td>1.5.1</td>
+        </tr>
+        <tr>
+          <td>Manifest Version</td>
+          <td>V3</td>
+        </tr>
+        <tr>
+          <td>Minimum Chrome Version</td>
+          <td>120</td>
+        </tr>
+        <tr>
+          <td>Permissions</td>
+          <td>storage</td>
+        </tr>
+        <tr>
+          <td>Host Access</td>
+          <td>www.reddit.com, old.reddit.com, new.reddit.com, sh.reddit.com</td>
+        </tr>
+        <tr>
+          <td>Shortcuts</td>
+          <td>W (next new comment), Q (previous new comment)</td>
+        </tr>
+        <tr>
+          <td>Type</td>
+          <td>Original</td>
+        </tr>
+        <tr>
+          <td>License</td>
+          <td>MIT</td>
+        </tr>
+      </table>
+    </section>
+
+    <footer class="extension-footer">
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sRedditHighlighter" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
+    </footer>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <ul class="footer-links">
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
+          <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
+        </ul>
+        <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

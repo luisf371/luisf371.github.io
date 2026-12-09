@@ -17,9 +17,13 @@
 }
 
 .extension-header-icon {
-  width: 128px;
-  height: 128px;
-  border-radius: var(--radius-lg);
+  width: 112px;
+  height: 112px;
+  padding: 12px;
+  background-color: #ffffff;
+  object-fit: contain;
+  border-radius: 24px;
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
 }
 
@@ -126,7 +130,17 @@
   color: var(--text-primary);
 }
 
-/* Screenshots */
+/* Screenshots & Banner */
+.extension-banner {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-8);
+}
+
 .screenshots-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -137,17 +151,28 @@
   .screenshots-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .screenshot-item--wide {
+    grid-column: 1 / -1;
+  }
 }
 
 .screenshot-item {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
-  transition: transform var(--transition-base);
+  background-color: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.screenshot-item a {
+  display: block;
 }
 
 .screenshot-item:hover {
-  transform: scale(1.02);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
 
@@ -158,11 +183,12 @@
 }
 
 .screenshot-caption {
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   background-color: var(--bg-secondary);
   font-size: var(--text-sm);
   color: var(--text-secondary);
   text-align: center;
+  margin-top: auto;
 }
 
 /* Screenshot Placeholder */

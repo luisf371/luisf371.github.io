@@ -11,16 +11,16 @@
   <title>tekky.cc - Chrome Extensions for Productivity</title>
   <meta name="title" content="tekky.cc - Chrome Extensions for Productivity">
   <meta name="description"
-    content="Portfolio showcasing Chrome extensions for productivity and enhanced browsing experience. Features AI-powered tools, bookmark management, tab control, and more.">
-  <meta name="keywords" content="Chrome Extensions, Browser Extensions, Productivity, Bookmarks, AI, Tab Management">
-  <meta name="author" content="tekky.cc">
+    content="Portfolio showcasing lightweight Chrome extensions and Windows tools by Tekky: AI summarization, YouTube subscription playlists, Reddit comment highlighting, bookmarks, gestures, and tab management.">
+  <meta name="keywords" content="Chrome Extensions, Browser Extensions, Productivity, Bookmarks, AI, Tab Management, YouTube, Tekky">
+  <meta name="author" content="Tekky">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tekky.cc/">
   <meta property="og:title" content="tekky.cc - Chrome Extensions for Productivity">
   <meta property="og:description"
-    content="Portfolio showcasing Chrome extensions for productivity and enhanced browsing experience.">
+    content="Lightweight Chrome extensions and Windows applications built and collected by Tekky.">
   <meta property="og:image" content="https://tekky.cc/assets/images/og-image.png">
 
   <!-- Twitter -->
@@ -28,13 +28,13 @@
   <meta property="twitter:url" content="https://tekky.cc/">
   <meta property="twitter:title" content="tekky.cc - Chrome Extensions for Productivity">
   <meta property="twitter:description"
-    content="Portfolio showcasing Chrome extensions for productivity and enhanced browsing experience.">
+    content="Lightweight Chrome extensions and Windows applications built and collected by Tekky.">
   <meta property="twitter:image" content="https://tekky.cc/assets/images/og-image.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/favicon-16x16.png">
+  <link rel="icon" href="./favicon.ico" sizes="32x32">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="./assets/css/main.css">
@@ -51,7 +51,10 @@
   <!-- Navigation -->
   <nav class="nav">
     <div class="nav-container">
-      <a href="./" class="nav-brand">tekky.cc</a>
+      <a href="./" class="nav-brand" aria-label="tekky.cc home">
+        <img src="./assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
 
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span class="nav-toggle-icon"></span>
@@ -60,8 +63,7 @@
       <ul class="nav-links">
         <li><a href="#extensions" class="nav-link">Extensions</a></li>
         <li><a href="#applications" class="nav-link">Applications</a></li>
-        <!-- <li><a href="./blog/" class="nav-link">Blog</a></li> -->
-        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank"
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank"
             rel="noopener noreferrer">GitHub</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
         <li>
@@ -90,216 +92,312 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <h1 class="hero-title">Developer Portfolio & Tools</h1>
-      <p class="hero-subtitle">Crafting efficient Chrome extensions and Windows applications</p>
-      <div class="hero-actions">
-        <a href="#extensions" class="btn btn-primary">View Extensions</a>
-        <a href="#applications" class="btn btn-secondary">Desktop Apps</a>
+        <div class="hero-brand">
+          <img src="./assets/images/brand/tekky-logo-light.png" alt="Tekky" class="hero-logo hero-logo-light" width="1200" height="320">
+          <img src="./assets/images/brand/tekky-logo-dark.png" alt="Tekky" class="hero-logo hero-logo-dark" width="1200" height="320">
+        </div>
+        <h1 class="hero-title">Focused Browser Extensions &amp; Desktop Tools</h1>
+        <p class="hero-subtitle">Lightweight, privacy-first Chrome extensions and Windows utilities with no bloat, ads, or tracking.</p>
+        <div class="hero-actions">
+          <a href="#extensions" class="btn btn-primary">Explore Extensions</a>
+          <a href="#applications" class="btn btn-secondary">Desktop Apps</a>
+          <a href="https://github.com/luisf371/Chrome-Extensions" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">View Monorepo</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Extensions Section -->
-  <section id="extensions" class="extensions-section">
-    <div class="container">
-      <h2 class="section-title">Featured Extensions</h2>
+    <!-- Extensions Section -->
+    <section id="extensions" class="extensions-section">
+      <div class="container">
+        <h2 class="section-title">Chrome Extensions</h2>
+        <p class="section-subtitle">Built on Manifest V3 and stored locally in your browser.</p>
 
-      <div class="extensions-grid">
+        <div class="extensions-grid extensions-grid--three">
 
-        <!-- Extension Card: sNeatBookmarks -->
-        <div class="extension-card">
-          <div class="extension-card-header">
-            <img src="./assets/images/icons/sneatbookmarks.png" alt="sNeatBookmarks icon" class="extension-icon">
-            <div>
-              <h3 class="extension-card-title">sNeatBookmarks</h3>
+          <!-- sSummarizer -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/ssummarizer.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/ssummarizer/marquee.png" alt="sSummarizer preview" class="extension-card-banner" width="1400" height="560">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sSummarizer</h3>
+                <span class="extension-version">v2.1</span>
+              </div>
+              <p class="extension-card-description">
+                Summarize articles, YouTube videos with clickable timestamps, and Reddit threads using your own AI provider key.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">AI</span>
+                <span class="tag">Productivity</span>
+                <span class="tag tag-success">Original</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/ssummarizer.html" class="extension-card-link">View Details</a>
+                <a href="https://chromewebstore.google.com/detail/mfeinoceemlohofficjnlgdbfaomhhpj" class="store-link-badge" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+              </div>
             </div>
-          </div>
-          <p class="extension-card-description">
-            Streamlined tree-style bookmark management with a clean popup interface, custom themes, and fast search
-            capabilities.
-          </p>
-          <div class="extension-tags">
-            <span class="tag tag-primary">Productivity</span>
-            <span class="tag">Bookmarks</span>
-            <span class="tag">Fork</span>
-          </div>
-          <div class="extension-card-actions">
-            <a href="./extensions/sneatbookmarks.html" class="extension-card-link">View Details</a>
-            <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
-          </div>
-        </div>
+          </article>
 
-        <!-- Extension Card: sBookmarkCleaner -->
-        <div class="extension-card">
-          <div class="extension-card-header">
-            <img src="./assets/images/icons/sbookmarkcleaner.png" alt="sBookmarkCleaner icon" class="extension-icon">
-            <div>
-              <h3 class="extension-card-title">sBookmarkCleaner</h3>
+          <!-- sYoutubePlaylist -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/syoutubeplaylist.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/syoutubeplaylist/marquee.png" alt="sYoutubePlaylist preview" class="extension-card-banner" width="1400" height="560">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sYoutubePlaylist</h3>
+                <span class="extension-version">v0.7</span>
+              </div>
+              <p class="extension-card-description">
+                Organize YouTube subscriptions into playlist groups and subgroups, and filter your feed directly inside YouTube.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">YouTube</span>
+                <span class="tag">Productivity</span>
+                <span class="tag tag-success">Original</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/syoutubeplaylist.html" class="extension-card-link">View Details</a>
+                <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
+              </div>
             </div>
-          </div>
-          <p class="extension-card-description">
-            Automatically find and remove broken bookmarks, detect redirects, and identify duplicates to keep your
-            bookmarks clean.
-          </p>
-          <div class="extension-tags">
-            <span class="tag tag-primary">Productivity</span>
-            <span class="tag">Utilities</span>
-            <span class="tag tag-success">Original</span>
-          </div>
-          <div class="extension-card-actions">
-            <a href="./extensions/sbookmarkcleaner.html" class="extension-card-link">View Details</a>
-            <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
-          </div>
-        </div>
+          </article>
 
-        <!-- Extension Card: sGestures -->
-        <div class="extension-card">
-          <div class="extension-card-header">
-            <img src="./assets/images/icons/sgestures.png" alt="sGestures icon" class="extension-icon">
-            <div>
-              <h3 class="extension-card-title">sGestures</h3>
+          <!-- sRedditHighlighter -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/sreddithighlighter.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/sreddithighlighter/marquee.png" alt="sRedditHighlighter preview" class="extension-card-banner" width="1400" height="560" loading="lazy">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sRedditHighlighter</h3>
+                <span class="extension-version">v1.5.1</span>
+              </div>
+              <p class="extension-card-description">
+                Highlight new comments posted since your last visit across old and new Reddit, and jump between replies with W and Q.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">Reddit</span>
+                <span class="tag">Reading</span>
+                <span class="tag tag-success">Original</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/sreddithighlighter.html" class="extension-card-link">View Details</a>
+                <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
+              </div>
             </div>
-          </div>
-          <p class="extension-card-description">
-            Navigate Chrome with intuitive mouse gestures for faster browsing. Simple, lightweight, and customizable.
-          </p>
-          <div class="extension-tags">
-            <span class="tag tag-primary">Productivity</span>
-            <span class="tag">Navigation</span>
-            <span class="tag tag-success">Original</span>
-          </div>
-          <div class="extension-card-actions">
-            <a href="./extensions/sgestures.html" class="extension-card-link">View Details</a>
-            <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
-          </div>
-        </div>
+          </article>
 
-        <!-- Extension Card: sUndoClose -->
-        <div class="extension-card">
-          <div class="extension-card-header">
-            <img src="./assets/images/icons/sundoclose.png" alt="sUndoClose icon" class="extension-icon">
-            <div>
-              <h3 class="extension-card-title">sUndoClose</h3>
+          <!-- sNeatBookmarks -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/sneatbookmarks.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/sneatbookmarks/marquee.png" alt="sNeatBookmarks preview" class="extension-card-banner" width="1400" height="560" loading="lazy">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sNeatBookmarks</h3>
+                <span class="extension-version">v1.4</span>
+              </div>
+              <p class="extension-card-description">
+                Tree-style bookmark popup with instant search, address-bar lookup, theme presets, and custom CSS support.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">Productivity</span>
+                <span class="tag">Bookmarks</span>
+                <span class="tag">Fork</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/sneatbookmarks.html" class="extension-card-link">View Details</a>
+                <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
+              </div>
             </div>
-          </div>
-          <p class="extension-card-description">
-            Quickly restore recently closed tabs and windows with keyboard shortcuts. Never lose an important tab again.
-          </p>
-          <div class="extension-tags">
-            <span class="tag tag-primary">Productivity</span>
-            <span class="tag">Tabs</span>
-            <span class="tag">Fork</span>
-          </div>
-          <div class="extension-card-actions">
-            <a href="./extensions/sundoclose.html" class="extension-card-link">View Details</a>
-            <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
-          </div>
-        </div>
+          </article>
 
-        <!-- Extension Card: sSummarizer -->
-        <div class="extension-card">
-          <div class="extension-card-header">
-            <img src="./assets/images/icons/ssummarizer.png" alt="sSummarizer icon" class="extension-icon">
-            <div>
-              <h3 class="extension-card-title">sSummarizer</h3>
+          <!-- sBookmarkCleaner -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/sbookmarkcleaner.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/sbookmarkcleaner/marquee.png" alt="sBookmarkCleaner preview" class="extension-card-banner" width="1400" height="560" loading="lazy">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sBookmarkCleaner</h3>
+                <span class="extension-version">v1.3</span>
+              </div>
+              <p class="extension-card-description">
+                Find dead bookmarks (404, 410, and DNS errors), spot duplicates across folders, and sort alphabetically.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">Productivity</span>
+                <span class="tag">Bookmarks</span>
+                <span class="tag tag-success">Original</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/sbookmarkcleaner.html" class="extension-card-link">View Details</a>
+                <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
+              </div>
             </div>
-          </div>
-          <p class="extension-card-description">
-            AI-powered summarization for web pages and YouTube videos. Transform long content into concise summaries
-            instantly.
-          </p>
-          <div class="extension-tags">
-            <span class="tag tag-primary">AI</span>
-            <span class="tag">Productivity</span>
-            <span class="tag tag-success">Original</span>
-          </div>
-          <div class="extension-card-actions">
-            <a href="./extensions/ssummarizer.html" class="extension-card-link">View Details</a>
-            <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
-          </div>
-        </div>
+          </article>
 
-        <!-- Extension Card: sTabControl -->
-        <div class="extension-card">
-          <div class="extension-card-header">
-            <img src="./assets/images/icons/stabcontrol.png" alt="sTabControl icon" class="extension-icon">
-            <div>
-              <h3 class="extension-card-title">sTabControl</h3>
+          <!-- sGestures -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/sgestures.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/sgestures/marquee.png" alt="sGestures preview" class="extension-card-banner" width="1400" height="560" loading="lazy">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sGestures</h3>
+                <span class="extension-version">v1.3.1</span>
+              </div>
+              <p class="extension-card-description">
+                Browse with right-click mouse gestures, rocker clicks, customizable trails, and flexible action mappings.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">Productivity</span>
+                <span class="tag">Navigation</span>
+                <span class="tag tag-success">Original</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/sgestures.html" class="extension-card-link">View Details</a>
+                <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
+              </div>
             </div>
-          </div>
-          <p class="extension-card-description">
-            Complete control over your browser's tab behaviors. Automate tab positioning, focus transitions, and prevent
-            duplicate tabs.
-          </p>
-          <div class="extension-tags">
-            <span class="tag tag-primary">Productivity</span>
-            <span class="tag">Tabs</span>
-            <span class="tag tag-success">Original</span>
-          </div>
-          <div class="extension-card-actions">
-            <a href="./extensions/stabcontrol.html" class="extension-card-link">View Details</a>
-            <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
-          </div>
-        </div>
+          </article>
 
+          <!-- sTabControl -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/stabcontrol.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/stabcontrol/marquee.png" alt="sTabControl preview" class="extension-card-banner" width="1400" height="560" loading="lazy">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sTabControl</h3>
+                <span class="extension-version">v1.5</span>
+              </div>
+              <p class="extension-card-description">
+                Choose where new tabs open, control focus after closing a tab, and prevent duplicate tabs automatically.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">Productivity</span>
+                <span class="tag">Tabs</span>
+                <span class="tag tag-success">Original</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/stabcontrol.html" class="extension-card-link">View Details</a>
+                <a href="https://chromewebstore.google.com/detail/hblpjefcbinlhnbjlimmnmjldbobgcfc" class="store-link-badge" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- sUndoClose -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/sundoclose.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/sundoclose/marquee.png" alt="sUndoClose preview" class="extension-card-banner" width="1400" height="560" loading="lazy">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sUndoClose</h3>
+                <span class="extension-version">v1.3</span>
+              </div>
+              <p class="extension-card-description">
+                Reopen recently closed tabs in one click or with Alt+Z, complete with searchable local history and themes.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">Productivity</span>
+                <span class="tag">Tabs</span>
+                <span class="tag">Fork</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/sundoclose.html" class="extension-card-link">View Details</a>
+                <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- sExport Tabs -->
+          <article class="extension-card extension-card--media">
+            <a href="./extensions/sexport.html" class="extension-card-banner-link">
+              <img src="./assets/images/extensions/sexport/marquee.png" alt="sExport Tabs preview" class="extension-card-banner" width="1400" height="560" loading="lazy">
+            </a>
+            <div class="extension-card-body">
+              <div class="extension-card-title-row">
+                <h3 class="extension-card-title">sExport Tabs</h3>
+                <span class="extension-version">v0.4.1</span>
+              </div>
+              <p class="extension-card-description">
+                Save every open tab, window, and tab group to a plain text file and restore them into fresh windows later.
+              </p>
+              <div class="extension-tags">
+                <span class="tag tag-primary">Productivity</span>
+                <span class="tag">Tabs</span>
+                <span class="tag tag-success">Original</span>
+              </div>
+              <div class="extension-card-actions">
+                <a href="./extensions/sexport.html" class="extension-card-link">View Details</a>
+                <span class="coming-soon-badge">Coming Soon on Chrome Web Store</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
       </div>
-  </section>
+    </section>
 
-  <!-- Applications Section -->
-  <section id="applications" class="extensions-section"
-    style="background-color: var(--bg-secondary); border-top: 1px solid var(--border);">
-    <div class="container">
-      <h2 class="section-title">Desktop Applications</h2>
-      <p class="section-subtitle">High-performance tools for Windows</p>
+    <!-- Applications Section -->
+    <section id="applications" class="extensions-section"
+      style="background-color: var(--bg-secondary); border-top: 1px solid var(--border);">
+      <div class="container">
+        <h2 class="section-title">Desktop Applications</h2>
+        <p class="section-subtitle">High-performance tools for Windows.</p>
 
-      <div class="extensions-grid">
-        <!-- App Card: sWinShortcuts -->
-        <div class="extension-card">
-          <div class="extension-card-header">
-            <img src="./assets/images/icons/swinshortcuts.png" alt="sWinShortcuts icon" class="extension-icon">
-            <div>
-              <h3 class="extension-card-title">sWinShortcuts</h3>
+        <div class="extensions-grid">
+          <!-- App Card: sWinShortcuts -->
+          <article class="extension-card">
+            <div class="extension-card-header">
+              <img src="./assets/images/icons/swinshortcuts.png" alt="sWinShortcuts icon" class="extension-icon" loading="lazy">
+              <div>
+                <h3 class="extension-card-title">sWinShortcuts</h3>
+              </div>
             </div>
-          </div>
-          <p class="extension-card-description">
-            Low-level Windows keyboard and mouse remapper. Create per-app profiles for custom shortcuts and mouse
-            gestures.
-          </p>
-          <div class="extension-tags">
-            <span class="tag tag-primary">Utility</span>
-            <span class="tag">Windows</span>
-            <span class="tag tag-success">Original</span>
-          </div>
-          <div class="extension-card-actions">
-            <a href="./apps/swinshortcuts.html" class="extension-card-link">View Details</a>
-            <span class="coming-soon-badge">C# / .NET 8</span>
-          </div>
+            <p class="extension-card-description">
+              Low-level Windows keyboard and mouse remapper. Create per-app profiles for custom shortcuts and mouse
+              gestures.
+            </p>
+            <div class="extension-tags">
+              <span class="tag tag-primary">Utility</span>
+              <span class="tag">Windows</span>
+              <span class="tag tag-success">Original</span>
+            </div>
+            <div class="extension-card-actions">
+              <a href="./apps/swinshortcuts.html" class="extension-card-link">View Details</a>
+              <span class="coming-soon-badge">C# / .NET 8</span>
+            </div>
+          </article>
+
+          <!-- Future App Placeholder -->
+          <article class="extension-card placeholder-card">
+            <div class="extension-card-header">
+              <div class="extension-icon" aria-hidden="true">
+                🚀
+              </div>
+              <div>
+                <h3 class="extension-card-title">More Apps Coming Soon</h3>
+              </div>
+            </div>
+            <p class="extension-card-description">
+              Additional productivity utilities for Windows are planned and in development.
+            </p>
+            <div class="extension-tags">
+              <span class="tag">In Development</span>
+            </div>
+            <div class="extension-card-actions">
+              <span class="coming-soon-badge">Planned</span>
+            </div>
+          </article>
+
         </div>
-
-        <!-- Future App Placeholder -->
-        <div class="extension-card placeholder-card">
-          <div class="extension-card-header">
-            <div class="extension-icon" aria-hidden="true">
-              🚀
-            </div>
-            <div>
-              <h3 class="extension-card-title">More Apps Coming Soon</h3>
-            </div>
-          </div>
-          <p class="extension-card-description">
-            New productivity tools for Windows and macOS are currently in development.
-          </p>
-          <div class="extension-tags">
-            <span class="tag">In Development</span>
-          </div>
-          <div class="extension-card-actions">
-            <span class="coming-soon-badge">Coming Q2 2026</span>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -309,8 +407,9 @@
         <ul class="footer-links">
           <li><a href="https://github.com/luisf371" class="footer-link" target="_blank"
               rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank"
+              rel="noopener noreferrer">Chrome Extensions Repo</a></li>
           <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
-          <li><a href="#" class="footer-link">Privacy</a></li>
         </ul>
         <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
         <p class="footer-copyright" style="margin-top: 0.5rem; font-size: 0.75rem;">This site uses privacy-focused

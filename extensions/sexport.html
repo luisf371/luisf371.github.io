@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>sExport Tabs - Chrome Extension | tekky.cc</title>
+  <meta name="description" content="Export all open Chrome tabs grouped by window and tab group into a plain text file, and restore them into new windows later.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/sexport.html">
+  <meta property="og:title" content="sExport Tabs - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="Export all open Chrome tabs grouped by window and tab group into a plain text file, and restore them into new windows later.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/sexport/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/sexport.html">
+  <meta property="twitter:title" content="sExport Tabs - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="Export all open Chrome tabs grouped by window and tab group into a plain text file, and restore them into new windows later.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/sexport/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/extension.css">
+  <link rel="canonical" href="https://tekky.cc/extensions/sexport.html">
+</head>
+
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle-icon"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../#extensions" class="nav-link">Extensions</a></li>
+        <li><a href="../#applications" class="nav-link">Applications</a></li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="../#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="extension-header">
+    <div class="container">
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
+
+      <div class="extension-header-content">
+        <img src="../assets/images/icons/sexport.png" alt="sExport Tabs icon" class="extension-header-icon" width="112" height="112">
+
+        <div class="extension-header-info">
+          <h1 class="extension-title">sExport Tabs</h1>
+          <p class="extension-tagline">Save your tabs now, restore them later.</p>
+
+          <div class="extension-meta">
+            <span class="tag tag-primary">Productivity</span>
+            <span class="tag">Tabs</span>
+            <span class="tag tag-success">Original</span>
+            <span class="tag">Manifest V3</span>
+            <span class="tag">v0.4.1</span>
+          </div>
+
+          <div class="extension-actions">
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sExport" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="extension-content" tabindex="-1">
+
+    <section class="content-section">
+      <img src="../assets/images/extensions/sexport/marquee.png" alt="sExport Tabs feature banner" class="extension-banner" width="1400" height="560">
+      <h2 class="section-heading">Overview</h2>
+      <p>
+        sExport Tabs saves your entire open Chrome session (every window, pinned tab, and tab group name, color, and collapsed state) into a clean, human-readable <code>tabs.txt</code> file.
+      </p>
+      <p>
+        Whenever you are ready to pick up where you left off (or move to another machine), choose your saved text file and restore everything into fresh windows without closing your current tabs.
+      </p>
+      <p>
+        The tab-separated format is plain text, so you can archive it, diff it, search it, or share links without vendor lock-in.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Key Features</h2>
+      <ul class="features-list">
+        <li><span><strong>Full-Session Export:</strong> Captures every open window, tab group, pinned state, URL, and encoded title in one click.</span></li>
+        <li><span><strong>Tab Group Preservation:</strong> Recreates tab group titles, colors, and collapsed states when restoring.</span></li>
+        <li><span><strong>Non-Destructive Restore:</strong> Imports sessions into brand-new browser windows without closing or overwriting your current tabs.</span></li>
+        <li><span><strong>Safe HTTP/HTTPS Allow-List:</strong> Restores only safe <code>http://</code> and <code>https://</code> URLs while automatically skipping internal pages like <code>chrome://</code>.</span></li>
+        <li><span><strong>Preview Before Restoring:</strong> Validates imported files and reports window, group, and tab counts before opening anything.</span></li>
+        <li><span><strong>Plain-Text File Format:</strong> Simple tab-separated records (<code>WINDOW</code>, <code>GROUP</code>, <code>TAB</code>) that stay readable years later.</span></li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Export File Format (v1)</h2>
+      <p>The downloaded file uses tab-separated lines with URL-encoded titles (<code>encodeURIComponent</code>):</p>
+      <ul class="features-list">
+        <li><span><code>WINDOW &lt;type&gt; &lt;focused&gt;</code> — starts a saved browser window</span></li>
+        <li><span><code>GROUP &lt;groupId|-1&gt; &lt;color|none&gt; &lt;collapsed&gt; &lt;title_enc&gt;</code> — describes a tab group</span></li>
+        <li><span><code>TAB &lt;pinned&gt; &lt;url&gt; &lt;title_enc&gt;</code> — lists each tab inside the window</span></li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Screenshots</h2>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sexport/01-export.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sexport/01-export.png" alt="sExport Tabs — Export every open window, tab group, and tab to a file in one click." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Export every open window, tab group, and tab to a file in one click.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sexport/02-file.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sexport/02-file.png" alt="sExport Tabs — Readable plain-text output with WINDOW, GROUP, and TAB records." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Readable plain-text output with WINDOW, GROUP, and TAB records.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sexport/03-restore.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sexport/03-restore.png" alt="sExport Tabs — Pick any saved export file to inspect and restore later." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Pick any saved export file to inspect and restore later.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sexport/04-restored.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sexport/04-restored.png" alt="sExport Tabs — Restores tabs into a new window with group names and colors intact." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Restores tabs into a new window with group names and colors intact.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Installation</h2>
+
+      <div class="installation-methods">
+        <div class="installation-method">
+          <h3>Option 1: Chrome Web Store (Coming Soon)</h3>
+          <p>This extension will be available on the Chrome Web Store soon. Check back for updates!</p>
+        </div>
+
+        <div class="installation-method">
+          <h3>Option 2: Install from Source (Developer Mode)</h3>
+          <ol>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sExport</code> folder.</li>
+          </ol>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">How to Use</h2>
+      <p>
+        <strong>1. Export Open Tabs:</strong> Click the sExport Tabs toolbar icon and press <strong>Download tabs.txt</strong>, then choose where to save the file.
+      </p>
+      <p>
+        <strong>2. Restore a Session:</strong> Click the icon later, choose your saved <code>.txt</code> file, and press <strong>Restore windows</strong>.
+      </p>
+      <p>
+        <strong>3. Keep the Popup Open During Restore:</strong> Wait until the Status card reports completion before closing the popup for very large sessions.
+      </p>
+    </section>
+
+    <section class="content-section" id="privacy-policy">
+      <h2 class="section-heading">Privacy Policy</h2>
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
+          <p>sExport Tabs does <strong>not</strong> collect, transmit, or store your tabs on any remote server.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>No persistent background storage is used at all:</p>
+          <ul>
+            <li>Exports save directly to a local text file via Chrome’s save dialog</li>
+            <li>Imports read only the file you pick inside the popup</li>
+            <li>No network requests or background service worker</li>
+          </ul>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
+          <ul>
+            <li><strong>tabs:</strong> Read open windows and tabs during export, and open restored HTTP/HTTPS tabs</li>
+            <li><strong>tabGroups:</strong> Read and recreate tab group titles, colors, and collapsed states</li>
+            <li><strong>downloads:</strong> Save the exported <code>tabs.txt</code> file to your chosen folder</li>
+          </ul>
+        </div>
+
+        <div class="privacy-card">
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
+          <p>No third-party services, analytics, or external servers are used.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Technical Details</h2>
+      <table class="technical-table">
+        <tr>
+          <td>Version</td>
+          <td>0.4.1</td>
+        </tr>
+        <tr>
+          <td>Manifest Version</td>
+          <td>V3</td>
+        </tr>
+        <tr>
+          <td>Permissions</td>
+          <td>tabs, tabGroups, downloads</td>
+        </tr>
+        <tr>
+          <td>Background Service Worker</td>
+          <td>None (runs only when you open the popup)</td>
+        </tr>
+        <tr>
+          <td>Type</td>
+          <td>Original</td>
+        </tr>
+      </table>
+    </section>
+
+    <footer class="extension-footer">
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sExport" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
+    </footer>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <ul class="footer-links">
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
+          <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
+        </ul>
+        <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

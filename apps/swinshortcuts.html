@@ -11,7 +11,9 @@
     <meta name="description"
         content="Low-level Windows keyboard and mouse remapper with per-application profiles and a WPF front-end. Remap mouse gestures, override keys, and launch apps efficiently.">
 
-    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <link rel="icon" href="../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="../assets/css/main.css">
     <link rel="stylesheet" href="../assets/css/extension.css">
     <link rel="canonical" href="https://tekky.cc/apps/swinshortcuts.html">
@@ -21,7 +23,10 @@
 
     <nav class="nav">
         <div class="nav-container">
-            <a href="../" class="nav-brand">tekky.cc</a>
+            <a href="../" class="nav-brand" aria-label="tekky.cc home">
+                <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+                <span>tekky<span class="nav-brand-tld">.cc</span></span>
+            </a>
             <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
                 <span class="nav-toggle-icon"></span>
             </button>

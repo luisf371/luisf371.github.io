@@ -8,10 +8,23 @@
     content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 
   <title>sBookmarkCleaner - Chrome Extension | tekky.cc</title>
-  <meta name="description"
-    content="Automatically find and remove broken bookmarks, detect redirects, and identify duplicates to keep your bookmarks clean and organized.">
+  <meta name="description" content="Scan bookmarks for broken links (404, 410, and DNS errors), find duplicate URLs across folders, and sort alphabetically.">
 
-  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/extensions/sbookmarkcleaner.html">
+  <meta property="og:title" content="sBookmarkCleaner - Chrome Extension | tekky.cc">
+  <meta property="og:description" content="Scan bookmarks for broken links (404, 410, and DNS errors), find duplicate URLs across folders, and sort alphabetically.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/extensions/sbookmarkcleaner/marquee.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/extensions/sbookmarkcleaner.html">
+  <meta property="twitter:title" content="sBookmarkCleaner - Chrome Extension | tekky.cc">
+  <meta property="twitter:description" content="Scan bookmarks for broken links (404, 410, and DNS errors), find duplicate URLs across folders, and sort alphabetically.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/extensions/sbookmarkcleaner/marquee.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/extension.css">
   <link rel="canonical" href="https://tekky.cc/extensions/sbookmarkcleaner.html">
@@ -19,18 +32,21 @@
 
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <nav class="nav">
     <div class="nav-container">
-      <a href="../" class="nav-brand">tekky.cc</a>
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span class="nav-toggle-icon"></span>
       </button>
       <ul class="nav-links">
         <li><a href="../#extensions" class="nav-link">Extensions</a></li>
         <li><a href="../#applications" class="nav-link">Applications</a></li>
-        <li><a href="../blog/" class="nav-link">Blog</a></li>
-        <li><a href="https://github.com/luisf371" class="nav-link" target="_blank"
-            rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/luisf371/Chrome-Extensions" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="../#contact" class="nav-link">Contact</a></li>
         <li>
           <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
@@ -56,26 +72,25 @@
 
   <header class="extension-header">
     <div class="container">
-      <a href="/" class="back-link">Back to Extensions</a>
+      <a href="../#extensions" class="back-link">Back to Extensions</a>
 
       <div class="extension-header-content">
-        <img src="../assets/images/icons/sbookmarkcleaner.png" alt="sBookmarkCleaner icon"
-          class="extension-header-icon">
+        <img src="../assets/images/icons/sbookmarkcleaner.png" alt="sBookmarkCleaner icon" class="extension-header-icon" width="112" height="112">
 
         <div class="extension-header-info">
           <h1 class="extension-title">sBookmarkCleaner</h1>
-          <p class="extension-tagline">Keep your bookmarks clean and organized</p>
+          <p class="extension-tagline">A tidier bookmark library, one scan away.</p>
 
           <div class="extension-meta">
             <span class="tag tag-primary">Productivity</span>
-            <span class="tag">Utilities</span>
+            <span class="tag">Bookmarks</span>
             <span class="tag tag-success">Original</span>
             <span class="tag">Manifest V3</span>
+            <span class="tag">v1.3</span>
           </div>
 
           <div class="extension-actions">
-            <a href="https://github.com/luisf371/sBookmarkCleaner" class="btn btn-primary" target="_blank"
-              rel="noopener noreferrer">View on GitHub</a>
+            <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sBookmarkCleaner" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
             <button class="btn btn-secondary" disabled>Coming Soon on Chrome Web Store</button>
           </div>
         </div>
@@ -83,54 +98,68 @@
     </div>
   </header>
 
-  <main class="extension-content">
+  <main id="main-content" class="extension-content" tabindex="-1">
 
     <section class="content-section">
+      <img src="../assets/images/extensions/sbookmarkcleaner/marquee.png" alt="sBookmarkCleaner feature banner" class="extension-banner" width="1400" height="560">
       <h2 class="section-heading">Overview</h2>
       <p>
-        sBookmarkCleaner (Simple Bookmark Cleaner) is an original Chrome extension designed to help you maintain a clean
-        and organized bookmark collection. Over time, bookmarks can become outdated, broken, or duplicated, making it
-        difficult to find what you need.
+        Over time, bookmark folders accumulate dead pages and repeated links. sBookmarkCleaner checks your library in the background and generates a clear report so you can review and delete only what you choose.
       </p>
       <p>
-        This extension automatically scans your bookmarks to identify broken links (404 errors), detect redirects that
-        indicate moved or changed pages, and find duplicate bookmarks across your collection. The background processing
-        ensures your browsing experience isn't interrupted while the scan runs.
+        To avoid false alarms on login walls and rate-limited sites, scans flag only definitive failures: HTTP <code>404</code>, HTTP <code>410</code>, and DNS errors. Responses like <code>401</code>, <code>403</code>, <code>429</code>, <code>5xx</code>, and timeouts are not marked broken.
       </p>
       <p>
-        Once the scan is complete, you'll receive a detailed report showing all problematic bookmarks with options to
-        selectively remove them or clean them all at once.
+        Duplicate detection normalizes URLs across folders, and alphabetical sorting supports both parent-only and recursive modes.
       </p>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Key Features</h2>
       <ul class="features-list">
-        <li><strong>Broken Link Detection:</strong> Automatically finds bookmarks that return 404 errors or other
-          failure codes</li>
-        <li><strong>Identify Duplicates:</strong> Easily find and manage duplicate bookmark entries to declutter your
-          folders</li>
-        <li><strong>Sort Bookmarks:</strong> Organize your bookmarks alphabetically, with parent-only or recursive
-          sorting options</li>
-        <li><strong>Dark/Light Themes:</strong> Customizable appearance with built-in theme support to match your
-          preferences</li>
-        <li><strong>Detailed Scan Reports:</strong> Comprehensive cleanup reports showing all issues found with
-          selective deletion</li>
-        <li><strong>Progress Tracking:</strong> Real-time updates during the scanning process</li>
-        <li><strong>Background Processing:</strong> Scans run in the background without interrupting your browsing</li>
-        <li><strong>Privacy First:</strong> All scanning and processing happen locally on your machine</li>
-        <li><strong>Manifest V3:</strong> Modern security and performance standards</li>
+        <li><span><strong>Low-Noise Broken Link Scans:</strong> Flags HTTP <code>404</code>, <code>410</code>, and DNS failures without treating login-walled or rate-limited pages as dead.</span></li>
+        <li><span><strong>Privacy-Safe Liveness Checks:</strong> Sends bookmark probes without cookies or browser credentials (<code>credentials: "omit"</code>).</span></li>
+        <li><span><strong>Cross-Folder Duplicate Detection:</strong> Normalizes URLs to spot duplicate bookmarks spread across different folders.</span></li>
+        <li><span><strong>Selective Cleanup Reports:</strong> Review every flagged link with its folder path and failure reason before ticking items to remove.</span></li>
+        <li><span><strong>Alphabetical Sorting:</strong> Sort bookmarks and folders alphabetically with optional recursive sorting and auto-sort settings.</span></li>
+        <li><span><strong>Resumable Background Scans:</strong> Runs in a Manifest V3 service worker with keep-alive alarms so large scans keep moving.</span></li>
+        <li><span><strong>Light &amp; Dark Themes:</strong> Built-in light and dark modes across the popup, report, and options pages.</span></li>
       </ul>
     </section>
 
     <section class="content-section">
       <h2 class="section-heading">Screenshots</h2>
-      <div class="screenshot-placeholder">
-        <div class="screenshot-placeholder-icon">📸</div>
-        <h3 class="screenshot-placeholder-title">Screenshots Coming Soon</h3>
-        <p class="screenshot-placeholder-text">
-          Preview images will be added shortly to showcase the scanning interface and cleanup reports.
-        </p>
+      <div class="screenshots-grid">
+        <figure class="screenshot-item screenshot-item--wide">
+          <a href="../assets/images/extensions/sbookmarkcleaner/01-broken-found.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sbookmarkcleaner/01-broken-found.png" alt="sBookmarkCleaner — Run a broken-link scan directly from the popup with live progress." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Run a broken-link scan directly from the popup with live progress.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sbookmarkcleaner/02-report.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sbookmarkcleaner/02-report.png" alt="sBookmarkCleaner — Review each broken link with its folder location and failure reason." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Review each broken link with its folder location and failure reason.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sbookmarkcleaner/03-duplicates-found.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sbookmarkcleaner/03-duplicates-found.png" alt="sBookmarkCleaner — Spot duplicate URL sets across all of your bookmark folders." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Spot duplicate URL sets across all of your bookmark folders.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sbookmarkcleaner/04-duplicate-sets.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sbookmarkcleaner/04-duplicate-sets.png" alt="sBookmarkCleaner — Compare every copy and pick exactly which duplicates to delete." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Compare every copy and pick exactly which duplicates to delete.</figcaption>
+        </figure>
+        <figure class="screenshot-item">
+          <a href="../assets/images/extensions/sbookmarkcleaner/05-light-theme.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/images/extensions/sbookmarkcleaner/05-light-theme.png" alt="sBookmarkCleaner — Clean light and dark themes built in." width="1280" height="800" loading="lazy">
+          </a>
+          <figcaption class="screenshot-caption">Clean light and dark themes built in.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -146,35 +175,29 @@
         <div class="installation-method">
           <h3>Option 2: Install from Source (Developer Mode)</h3>
           <ol>
-            <li>Download or clone the repository from <a href="https://github.com/luisf371/sBookmarkCleaner"
-                target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li>Open Chrome and navigate to <code>chrome://extensions/</code></li>
-            <li>Enable <strong>"Developer mode"</strong> using the toggle in the top right corner</li>
-            <li>Click <strong>"Load unpacked"</strong></li>
-            <li>Select the directory where you downloaded/cloned the extension</li>
-            <li>Click the extension icon in your toolbar to start scanning your bookmarks</li>
+            <li>Download or clone the <a href="https://github.com/luisf371/Chrome-Extensions" target="_blank" rel="noopener noreferrer">Chrome-Extensions repository</a> from GitHub.</li>
+            <li>Open Chrome and navigate to <code>chrome://extensions/</code>.</li>
+            <li>Enable <strong>Developer mode</strong> using the toggle in the top right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>sBookmarkCleaner</code> folder.</li>
           </ol>
         </div>
+        
       </div>
     </section>
 
     <section class="content-section">
-      <h2 class="section-heading">How It Works</h2>
+      <h2 class="section-heading">How to Use</h2>
       <p>
-        <strong>1. Initiate Scan:</strong> Click the extension icon and choose "Start Scan" to begin checking your
-        bookmarks.
+        <strong>1. Start a Scan:</strong> Click the sBookmarkCleaner toolbar icon and choose <strong>Find Broken Links</strong>, <strong>Find Duplicates</strong>, or <strong>Sort Bookmarks</strong>.
       </p>
       <p>
-        <strong>2. Background Processing:</strong> The extension navigates through each bookmark in the background,
-        checking for 404 errors, redirects, and duplicates. You'll see real-time progress updates.
+        <strong>2. Let It Run:</strong> Scans run in the background with live progress counters and resume safely if the service worker restarts.
       </p>
       <p>
-        <strong>3. Review Report:</strong> Once complete, a detailed report shows all problematic bookmarks with their
-        URLs and locations in your bookmark tree.
+        <strong>3. Open the Report:</strong> Click <strong>View Report</strong> to inspect flagged dead links and duplicate sets with their folder locations.
       </p>
       <p>
-        <strong>4. Clean Up:</strong> Use checkboxes to select which bookmarks to remove, or use "Select All" to remove
-        all broken links at once. Click "Confirm" before deletion.
+        <strong>4. Delete Selectively:</strong> Check the bookmarks you want gone and confirm deletion. Nothing is removed automatically.
       </p>
     </section>
 
@@ -182,35 +205,34 @@
       <h2 class="section-heading">Privacy Policy</h2>
       <div class="privacy-grid">
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🛡️</span> Data Collection</h3>
-          <p>sBookmarkCleaner does <strong>not</strong> collect, store, or transmit any personal data. Scanning happens locally.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🛡️</span> Data Collection</h3>
+          <p>sBookmarkCleaner does <strong>not</strong> collect, store, or upload your bookmarks to any central server.</p>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">💾</span> Storage</h3>
-          <p>
-            Scan history and configuration are stored using Chrome's storage API. This data:
-          </p>
+          <h3><span class="privacy-icon" aria-hidden="true">💾</span> Storage</h3>
+          <p>Scan progress, recent reports, timeout settings, and theme preference are saved locally via <code>chrome.storage.local</code>:</p>
           <ul>
-            <li>Never leaves your browser</li>
-            <li>Is only used to display recent scan reports</li>
-            <li>Can be cleared by uninstalling</li>
+            <li>Stays entirely inside your browser profile</li>
+            <li>Link liveness probes check your bookmarked URLs directly without sending cookies</li>
+            <li>Cleared when you remove the extension</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🔒</span> Permissions</h3>
+          <h3><span class="privacy-icon" aria-hidden="true">🔒</span> Permissions</h3>
           <ul>
-            <li><strong>bookmarks:</strong> Scan for broken links and duplicates</li>
-            <li><strong>tabs:</strong> Open reports and manage tabs</li>
-            <li><strong>storage:</strong> Save history and settings</li>
-            <li><strong>alarms:</strong> Background scanning processes</li>
+            <li><strong>bookmarks:</strong> Read, sort, and remove bookmarks you explicitly select</li>
+            <li><strong>tabs:</strong> Open the scan report page or selected bookmarks</li>
+            <li><strong>storage &amp; unlimitedStorage:</strong> Save scan queues, reports, and preferences locally for large bookmark libraries</li>
+            <li><strong>alarms:</strong> Keep long-running background scans active across service-worker pauses</li>
+            <li><strong>&lt;all_urls&gt; host access:</strong> Check whether bookmarked HTTP/HTTPS URLs still resolve</li>
           </ul>
         </div>
 
         <div class="privacy-card">
-          <h3><span class="privacy-icon">🚫</span> Third Parties</h3>
-          <p>No third-party services, analytics, or tracking of any kind.</p>
+          <h3><span class="privacy-icon" aria-hidden="true">🚫</span> Third Parties</h3>
+          <p>No analytics, tracking, or third-party servers. Requests go only to the bookmarked URLs being scanned.</p>
         </div>
       </div>
     </section>
@@ -220,7 +242,7 @@
       <table class="technical-table">
         <tr>
           <td>Version</td>
-          <td>1.0.0</td>
+          <td>1.3</td>
         </tr>
         <tr>
           <td>Manifest Version</td>
@@ -228,25 +250,31 @@
         </tr>
         <tr>
           <td>Permissions</td>
-          <td>bookmarks, tabs, storage, alarms, host_permissions (all_urls)</td>
+          <td>bookmarks, tabs, storage, alarms, unlimitedStorage</td>
+        </tr>
+        <tr>
+          <td>Host Access</td>
+          <td>&lt;all_urls&gt; (HTTP/HTTPS liveness checks only)</td>
+        </tr>
+        <tr>
+          <td>Languages</td>
+          <td>English, Spanish, French, Japanese, Portuguese (Brazil), Chinese (Simplified)</td>
         </tr>
         <tr>
           <td>Type</td>
           <td>Original</td>
         </tr>
         <tr>
-          <td>Status</td>
-          <td>Active (v1.0.0)</td>
+          <td>License</td>
+          <td>MIT</td>
         </tr>
       </table>
     </section>
 
     <footer class="extension-footer">
-      <a href="https://github.com/luisf371/sBookmarkCleaner" target="_blank" rel="noopener noreferrer">View Source
-        Code</a>
-      <a href="https://github.com/luisf371/sBookmarkCleaner/issues" target="_blank"
-        rel="noopener noreferrer">Report Issues</a>
-      <a href="../">← Back to Portfolio</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/tree/main/sBookmarkCleaner" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/Chrome-Extensions/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#extensions">← Back to Portfolio</a>
     </footer>
 
   </main>
@@ -255,10 +283,10 @@
     <div class="container">
       <div class="footer-content">
         <ul class="footer-links">
-          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank"
-              rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/Chrome-Extensions" class="footer-link" target="_blank" rel="noopener noreferrer">Chrome Extensions Repo</a></li>
           <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
-          <li><a href="#" class="footer-link">Privacy</a></li>
+          <li><a href="#privacy-policy" class="footer-link">Privacy</a></li>
         </ul>
         <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
       </div>
