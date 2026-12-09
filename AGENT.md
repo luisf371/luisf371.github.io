@@ -415,7 +415,7 @@ git commit -m "Initial commit: tekky.cc portfolio with 6 Chrome extensions"
 - Commit Hash: `180f973`
 - Files: 34 files changed
 - Lines: 3,281 insertions(+)
-- Branch: master (to be renamed to main on push)
+- Branch: main
 
 **Repository Status:**
 - Clean working directory

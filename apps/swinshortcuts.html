@@ -2,194 +2,210 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
 
-    <title>sWinShortcuts - Desktop Application | tekky.cc</title>
-    <meta name="description"
-        content="Low-level Windows keyboard and mouse remapper with per-application profiles and a WPF front-end. Remap mouse gestures, override keys, and launch apps efficiently.">
+  <title>sWinShortcuts - Desktop Application | tekky.cc</title>
+  <meta name="description" content="Per-application keyboard and mouse remapping for Windows. Profiles switch automatically with the focused program, with macros, gaming assists, and per-monitor color presets.">
 
-    <link rel="icon" href="../favicon.ico" sizes="32x32">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/css/main.css">
-    <link rel="stylesheet" href="../assets/css/extension.css">
-    <link rel="canonical" href="https://tekky.cc/apps/swinshortcuts.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tekky.cc/apps/swinshortcuts.html">
+  <meta property="og:title" content="sWinShortcuts - Desktop Application | tekky.cc">
+  <meta property="og:description" content="Per-application keyboard and mouse remapping for Windows. Profiles switch automatically with the focused program, with macros, gaming assists, and per-monitor color presets.">
+  <meta property="og:image" content="https://tekky.cc/assets/images/og-image.png">
+
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://tekky.cc/apps/swinshortcuts.html">
+  <meta property="twitter:title" content="sWinShortcuts - Desktop Application | tekky.cc">
+  <meta property="twitter:description" content="Per-application keyboard and mouse remapping for Windows. Profiles switch automatically with the focused program, with macros, gaming assists, and per-monitor color presets.">
+  <meta property="twitter:image" content="https://tekky.cc/assets/images/og-image.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/extension.css">
+  <link rel="canonical" href="https://tekky.cc/apps/swinshortcuts.html">
 </head>
 
 <body>
 
-    <nav class="nav">
-        <div class="nav-container">
-            <a href="../" class="nav-brand" aria-label="tekky.cc home">
-                <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
-                <span>tekky<span class="nav-brand-tld">.cc</span></span>
-            </a>
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                <span class="nav-toggle-icon"></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="../#extensions" class="nav-link">Extensions</a></li>
-                <li><a href="../#applications" class="nav-link">Applications</a></li>
-                <li><a href="../blog/" class="nav-link">Blog</a></li>
-                <li><a href="https://github.com/luisf371" class="nav-link" target="_blank"
-                        rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="../#contact" class="nav-link">Contact</a></li>
-                <li>
-                    <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
-                        <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                        </svg>
-                        <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="5" />
-                            <line x1="12" y1="1" x2="12" y2="3" />
-                            <line x1="12" y1="21" x2="12" y2="23" />
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                            <line x1="1" y1="12" x2="3" y2="12" />
-                            <line x1="21" y1="12" x2="23" y2="12" />
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                        </svg>
-                    </button>
-                </li>
-            </ul>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../" class="nav-brand" aria-label="tekky.cc home">
+        <img src="../assets/images/brand/tekky-mark.svg" alt="" class="nav-brand-mark" width="28" height="28">
+        <span>tekky<span class="nav-brand-tld">.cc</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle-icon"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../#projects" class="nav-link">Projects</a></li>
+        <li><a href="https://github.com/luisf371/sWinShortcuts" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="../#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="extension-header">
+    <div class="container">
+      <a href="../#projects" class="back-link">Back to projects</a>
+
+      <div class="extension-header-content">
+        <img src="../assets/images/icons/swinshortcuts.png" alt="sWinShortcuts icon" class="extension-header-icon" width="112" height="112">
+
+        <div class="extension-header-info">
+          <h1 class="extension-title">sWinShortcuts</h1>
+          <p class="extension-tagline">Per-application keyboard and mouse remapping for Windows.</p>
+
+          <div class="extension-meta">
+            <span class="tag tag-primary">Utility</span>
+            <span class="tag">Windows</span>
+            <span class="tag">.NET 10 / WPF</span>
+            <span class="tag">v1.0.0</span>
+          </div>
+
+          <div class="extension-actions">
+            <a href="https://github.com/luisf371/sWinShortcuts/releases/latest" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download for Windows</a>
+            <a href="https://github.com/luisf371/sWinShortcuts" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
         </div>
-    </nav>
+      </div>
+    </div>
+  </header>
 
-    <header class="extension-header">
-        <div class="container">
-            <a href="../#applications" class="back-link">Back to Applications</a>
+  <main id="main-content" class="extension-content" tabindex="-1">
 
-            <div class="extension-header-content">
-                <img src="../assets/images/icons/swinshortcuts.png" alt="sWinShortcuts icon"
-                    class="extension-header-icon">
+    <section class="content-section">
+      <h2 class="section-heading">Overview</h2>
+      <p>
+        sWinShortcuts is a tray-based Windows utility that remaps keys and mouse buttons using low-level input hooks. You define a profile per program, and its shortcuts and display settings activate automatically the moment that program comes to the foreground.
+      </p>
+      <p>
+        Beyond remapping, each profile can carry macros, gaming assists such as auto run and rapid fire, a crosshair overlay, and per-monitor color presets. Every profile is a plain <code>.ini</code> file you can edit by hand, back up, or share.
+      </p>
+    </section>
 
-                <div class="extension-header-info">
-                    <h1 class="extension-title">sWinShortcuts</h1>
-                    <p class="extension-tagline">Low-level Windows remapping & automation</p>
+    <section class="content-section">
+      <h2 class="section-heading">Key Features</h2>
+      <ul class="features-list">
+        <li><span><strong>Per-App Profiles:</strong> Profiles activate automatically based on the focused program. A built-in <strong>Window [Default]</strong> profile covers everything else.</span></li>
+        <li><span><strong>Alt + Shortcut:</strong> While Alt is held, a key or mouse button becomes two shortcuts, one for a tap and one for a hold. Wheel Up and Wheel Down work as tap triggers.</span></li>
+        <li><span><strong>Key Remaps:</strong> Map any key to any other key, always or only while the right mouse button is held. The mouse wheel can be a source too.</span></li>
+        <li><span><strong>Caps Lock Modes:</strong> Keep it normal, send a tap on press and another on release, remap it to another key, or disable it.</span></li>
+        <li><span><strong>Windows Launcher:</strong> <code>Win + Numpad</code> shortcuts launch any program, file, or folder, with optional arguments and run-as-admin.</span></li>
+        <li><span><strong>Macros:</strong> Record or build sequences of key presses, waits, clicks, scrolling, and cursor moves, then run them from a shortcut. Export a macro to the clipboard to share it.</span></li>
+        <li><span><strong>Gaming Assists:</strong> Auto Run, Rapid Fire, Hold Breath, Anti-AFK, and a crosshair overlay, set per profile.</span></li>
+        <li><span><strong>Display Color:</strong> Per-monitor brightness, contrast, and gamma with up to three presets per profile. Digital Vibrance on supported NVIDIA and AMD GPUs.</span></li>
+      </ul>
+    </section>
 
-                    <div class="extension-meta">
-                        <span class="tag tag-primary">Utility</span>
-                        <span class="tag">Windows</span>
-                        <span class="tag">C# / WPF</span>
-                        <span class="tag tag-success">Original</span>
-                    </div>
+    <section class="content-section">
+      <h2 class="section-heading">Installation</h2>
 
-                    <div class="extension-actions">
-                        <a href="https://github.com/luisf371/sWinShortcuts" class="btn btn-primary"
-                            target="_blank" rel="noopener noreferrer">View on GitHub</a>
-                        <button class="btn btn-secondary" disabled>Download Installer (Coming Soon)</button>
-                    </div>
-                </div>
-            </div>
+      <div class="installation-methods">
+        <div class="installation-method">
+          <h3>Option 1: Download a Release</h3>
+          <p>Requires Windows 10 or 11 (x64).</p>
+          <ol>
+            <li>Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener noreferrer">.NET 10 Desktop Runtime (x64)</a>.</li>
+            <li>Download <code>sWinShortcuts.exe</code> from the <a href="https://github.com/luisf371/sWinShortcuts/releases/latest" target="_blank" rel="noopener noreferrer">latest release</a>.</li>
+            <li>Run it. The app lives in the system tray: double-click the tray icon to open the main window.</li>
+          </ol>
         </div>
-    </header>
 
-    <main class="extension-content">
-
-        <section class="content-section">
-            <h2 class="section-heading">Overview</h2>
-            <p>
-                sWinShortcuts is a lightweight background service for Windows that provides low-level keyboard and mouse
-                remapping via per-application profiles. It targets power users who want deep control over their input
-                devices without the overhead of heavy automation suites.
-            </p>
-            <p>
-                Whether you want macOS-style navigation on Windows, custom mouse chords, or quick application launchers,
-                sWinShortcuts monitors your active window and applies your custom rules instantly. Built with C# and
-                .NET 8, it uses high-performance low-level hooks for near-zero latency.
-            </p>
-        </section>
-
-        <section class="content-section">
-            <h2 class="section-heading">Key Features</h2>
-            <ul class="features-list">
-                <li><strong>Per-App Profiles:</strong> Automatically switch input behaviors based on the active
-                    foreground process.</li>
-                <li><strong>Alt+Mouse Remapping:</strong> Map Alt+Click or drag gestures to any keyboard command (e.g.,
-                    Alt+Right Drag to Ctrl+Wheel).</li>
-                <li><strong>Right-Button Overrides:</strong> Create custom chords using the right mouse button paired
-                    with keyboard keys.</li>
-                <li><strong>Caps Lock Modes:</strong> Disable, toggle, remap, or turn Caps Lock into a "momentary Shift"
-                    key.</li>
-                <li><strong>Windows Launcher Grid:</strong> Use the numpad as a global application launcher with
-                    optional admin elevation.</li>
-                <li><strong>Low-Level Performance:</strong> Built with high-performance hooks for minimal CPU and memory
-                    footprint.</li>
-                <li><strong>Tray Integration:</strong> Runs silently in the system tray with quick access to profile
-                    management.</li>
-                <li><strong>WPF Interface:</strong> A clean, modern management UI built with MVVM patterns.</li>
-            </ul>
-        </section>
-
-        <section class="content-section">
-            <h2 class="section-heading">Preview</h2>
-            <div class="screenshot-item">
-                <img src="../assets/images/swinshortcuts_hero.png" alt="sWinShortcuts Interface Preview"
-                    style="border-radius: var(--radius-md);">
-                <p class="screenshot-caption">Visualizing the remapping logic and WPF management interface.</p>
-            </div>
-        </section>
-
-        <section class="content-section">
-            <h2 class="section-heading">Technical Specifications</h2>
-            <table class="technical-table">
-                <tr>
-                    <td>Framework</td>
-                    <td>.NET 8.0 Windows (WPF)</td>
-                </tr>
-                <tr>
-                    <td>Hook Mechanisms</td>
-                    <td>WH_KEYBOARD_LL, WH_MOUSE_LL</td>
-                </tr>
-                <tr>
-                    <td>Architecture</td>
-                    <td>Service-oriented (Microsoft.Extensions.Hosting)</td>
-                </tr>
-                <tr>
-                    <td>UI Pattern</td>
-                    <td>MVVM (CommunityToolkit.Mvvm)</td>
-                </tr>
-                <tr>
-                    <td>Storage</td>
-                    <td>INI per-profile files in %APPDATA%</td>
-                </tr>
-                <tr>
-                    <td>Status</td>
-                    <td>Active Development</td>
-                </tr>
-            </table>
-        </section>
-
-        <footer class="extension-footer">
-            <a href="https://github.com/luisf371/sWinShortcuts" target="_blank" rel="noopener noreferrer">View
-                Source
-                Code</a>
-            <a href="https://github.com/luisf371/sWinShortcuts/issues" target="_blank"
-                rel="noopener noreferrer">Report Issues</a>
-            <a href="../">← Back to Portfolio</a>
-        </footer>
-
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <ul class="footer-links">
-                    <li><a href="https://github.com/luisf371" class="footer-link" target="_blank"
-                            rel="noopener noreferrer">GitHub</a></li>
-                    <li><span class="footer-link" id="email-link">contact [at] tekky [dot] cc</span></li>
-                    <li><a href="#" class="footer-link">Privacy</a></li>
-                </ul>
-                <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
-            </div>
+        <div class="installation-method">
+          <h3>Option 2: Build from Source</h3>
+          <p>
+            Clone the <a href="https://github.com/luisf371/sWinShortcuts" target="_blank" rel="noopener noreferrer">sWinShortcuts repository</a> and follow <a href="https://github.com/luisf371/sWinShortcuts#build-from-source" target="_blank" rel="noopener noreferrer">Build from Source</a> in the README. You need the .NET 10 SDK.
+          </p>
         </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">How to Use</h2>
+      <p>
+        <strong>1. Create a Profile:</strong> Click <strong>Add</strong>, give it a name, and pick the target program.
+      </p>
+      <p>
+        <strong>2. Configure:</strong> Enable the features you want for that program. Changes save automatically.
+      </p>
+      <p>
+        <strong>3. Switch:</strong> Focus the program and its profile activates on its own. The tray icon shows what is active.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-heading">Good to Know</h2>
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h3>Administrator Rights</h3>
+          <p>Not required. Run sWinShortcuts as Administrator if remaps should work inside programs that run elevated, such as Task Manager or some game launchers.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>Competitive Games</h3>
+          <p>Any global-hook utility is visible to anti-cheat systems, and every input sWinShortcuts sends is marked by Windows as injected. Use your own judgment and follow each game's rules.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>Your Data</h3>
+          <p>Profiles and settings stay on your PC under <code>%APPDATA%\sWinShortcuts\</code>. The only network request is an optional check for new releases on GitHub.</p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>License</h3>
+          <p>No license has been chosen yet, so the code is all rights reserved. Open an issue on GitHub if you want to use it.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="extension-footer">
+      <a href="https://github.com/luisf371/sWinShortcuts" target="_blank" rel="noopener noreferrer">View Source Code</a>
+      <a href="https://github.com/luisf371/sWinShortcuts/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+      <a href="https://github.com/luisf371/sWinShortcuts/issues" target="_blank" rel="noopener noreferrer">Report Issues</a>
+      <a href="../#projects">← Back to Portfolio</a>
     </footer>
 
-    <script src="../assets/js/main.js"></script>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <ul class="footer-links">
+          <li><a href="https://github.com/luisf371" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/luisf371/sWinShortcuts" class="footer-link" target="_blank" rel="noopener noreferrer">sWinShortcuts Repo</a></li>
+          <li><button class="footer-link" id="email-link" type="button">contact [at] tekky [dot] cc</button></li>
+        </ul>
+        <p class="footer-copyright">&copy; 2026 tekky.cc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
 
 </body>
 

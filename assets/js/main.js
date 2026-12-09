@@ -131,89 +131,16 @@ document.addEventListener('DOMContentLoaded', function() {
   // Highlight current page in navigation (skip in-page hash links)
   const currentPath = window.location.pathname;
   document.querySelectorAll('.nav-link').forEach(link => {
-    const rawHref = link.getAttribute('href') || '';
-    if (rawHref.includes('#')) {
-      link.classList.remove('active');
-      return;
-    }
+    // In-page anchors (#projects, #contact, ...) share the page's path, so
+    // matching on path alone would light up every one of them at once.
     const linkPath = new URL(link.href).pathname;
-    if (linkPath === currentPath) {
+    if (linkPath === currentPath && !link.hash) {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
     }
   });
-  
-  // Add animation on scroll with feature detection
-  const animatedCards = document.querySelectorAll('.extension-card:not(.placeholder-card)');
-  const placeholderCards = document.querySelectorAll('.placeholder-card');
-  
-  // Check if IntersectionObserver is supported
-  if ('IntersectionObserver' in window) {
-    const observerOptions = {
-      threshold: 0,
-      rootMargin: '0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries, observer) {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-    
-    const placeholderObserver = new IntersectionObserver(function(entries, observer) {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '0.6'; // Keep it slightly transparent
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-    
-    // Observe cards for fade-in animation
-    animatedCards.forEach(card => {
-      observer.observe(card);
-    });
 
-    // Handle placeholder cards separately (less prominent)
-    placeholderCards.forEach(card => {
-      placeholderObserver.observe(card);
-    });
-
-    // Fallback: Reveal cards after 1 second if they haven't been revealed yet
-    setTimeout(() => {
-      animatedCards.forEach(card => {
-        const computedOpacity = getComputedStyle(card).opacity;
-        if (computedOpacity === '0') {
-          card.style.opacity = '1';
-          card.style.transform = 'translateY(0)';
-        }
-      });
-      placeholderCards.forEach(card => {
-        const computedOpacity = getComputedStyle(card).opacity;
-        if (computedOpacity === '0') {
-          card.style.opacity = '0.6';
-          card.style.transform = 'translateY(0)';
-        }
-      });
-    }, 1000);
-  } else {
-    // Fallback for browsers without IntersectionObserver support
-    animatedCards.forEach(card => {
-      card.style.opacity = '1';
-      card.style.transform = 'translateY(0)';
-    });
-    placeholderCards.forEach(card => {
-      card.style.opacity = '0.6';
-      card.style.transform = 'translateY(0)';
-    });
-  }
-  
 });
 
 // Log when site is ready

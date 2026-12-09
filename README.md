@@ -1,22 +1,49 @@
-# tekky.cc - Chrome Extensions Portfolio
+# tekky.cc - Developer Portfolio
 
-Portfolio website showcasing Chrome extensions for productivity and enhanced browsing experience.
+A portfolio of Chrome extensions and Windows apps built by **luisf371**.
 
 **Live Site:** [https://tekky.cc](https://tekky.cc)
 
-## 📦 Featured Extensions
+## ✨ How the homepage works (data-driven — edit one file)
 
-1. **sSummarizer** (`v2.1`) - AI-powered page, YouTube, and Reddit summarization
-2. **sYoutubePlaylist** (`v0.7`) - YouTube subscription playlist groups and feed filter bar
-3. **sRedditHighlighter** (`v1.5.1`) - Highlights new Reddit comments since your last visit
-4. **sNeatBookmarks** (`v1.4`) - Tree-style bookmark management popup
-5. **sBookmarkCleaner** (`v1.3`) - Find dead bookmarks (`404`, `410`, DNS errors), duplicates, and sort folders
-6. **sGestures** (`v1.3.1`) - Mouse gestures and rocker-click navigation
-7. **sTabControl** (`v1.5`) - New-tab placement, post-close focus, and duplicate-tab prevention
-8. **sUndoClose** (`v1.3`) - Restore recently closed tabs with searchable local history
-9. **sExport Tabs** (`v0.4.1`) - Export and restore windows and tab groups as plain text
+The homepage renders itself from a single file: **[`data/projects.json`](data/projects.json)**.
+There is no build step and no framework — just edit the JSON, commit, and push.
 
-Source repository: [luisf371/Chrome-Extensions](https://github.com/luisf371/Chrome-Extensions)
+To **add or change a project**, edit `data/projects.json`:
+
+```jsonc
+{
+  "id": "myproject",                 // unique slug
+  "name": "myProject",
+  "category": "extension",           // "extension" or "app" (drives the filter tabs)
+  "version": "1.0",                  // optional; shown as "v1.0" on the card
+  "tagline": "One or two sentences shown on the card.",
+  "banner": "assets/images/extensions/myproject/marquee.png",  // wide 5:2 preview image
+  "icon": "assets/images/icons/myproject.png",                 // shown instead when there is no banner
+  "page": "extensions/myproject.html",                         // detail page the card opens
+  "store": "https://chromewebstore.google.com/detail/..."      // optional Chrome Web Store link
+}
+```
+
+- **Filter tabs** appear automatically for whichever `category` values are in use.
+- **Cards** open `page` when clicked. They don't link to the source, so each detail page should carry that link.
+- An extension without `store` shows "Coming soon to the Chrome Web Store".
+- The **intro text** at the top of the page lives in `index.html`, not in the JSON.
+
+## 📦 Projects
+
+1. **sSummarizer** - AI-powered page, YouTube, and Reddit summarization
+2. **sYoutubePlaylist** - YouTube subscription playlist groups and feed filter bar
+3. **sRedditHighlighter** - Highlights new Reddit comments since your last visit
+4. **sNeatBookmarks** - Tree-style bookmark management popup
+5. **sBookmarkCleaner** - Find dead bookmarks (`404`, `410`, DNS errors), duplicates, and sort folders
+6. **sGestures** - Mouse gestures and rocker-click navigation
+7. **sTabControl** - New-tab placement, post-close focus, and duplicate-tab prevention
+8. **sUndoClose** - Restore recently closed tabs with searchable local history
+9. **sExport Tabs** - Export and restore windows and tab groups as plain text
+10. **sWinShortcuts** - Per-application keyboard and mouse remapping for Windows
+
+Versions live in `data/projects.json`. Extension source: [luisf371/Chrome-Extensions](https://github.com/luisf371/Chrome-Extensions)
 
 ## 🛠️ Tech Stack
 
@@ -29,32 +56,35 @@ Source repository: [luisf371/Chrome-Extensions](https://github.com/luisf371/Chro
 
 ```
 .
-├── index.html              # Homepage
-├── extensions/             # Individual extension pages
-├── blog/                   # Blog section (placeholder)
+├── index.html              # Homepage (renders from data/projects.json)
+├── data/
+│   └── projects.json       # ★ Single source of truth for all projects
+├── extensions/             # Individual extension detail pages
+├── apps/                   # Individual desktop-app detail pages
+├── blog/                   # Blog section
 ├── assets/
-│   ├── css/               # Stylesheets
-│   ├── js/                # JavaScript
-│   └── images/            # Icons, screenshots
-├── CNAME                  # Custom domain
-├── robots.txt             # SEO
-├── sitemap.xml            # SEO
-└── _headers               # Security headers
+│   ├── css/                # Stylesheets (main.css, home.css, extension.css, blog.css)
+│   ├── js/                 # main.js (nav/theme) + home.js (project renderer)
+│   └── images/             # Icons, screenshots
+├── CNAME                   # Custom domain
+├── robots.txt              # SEO
+├── sitemap.xml             # SEO
+└── _headers                # Security headers
 ```
 
 ## 🚀 Deployment
 
-This site is automatically deployed via GitHub Pages when changes are pushed to the `master` branch.
+This site is automatically deployed via GitHub Pages when changes are pushed to the `main` branch.
 
 ### Local Setup
 
 1. Clone the repository
-2. Open `index.html` in a browser (no build process needed)
-3. For local testing: Use any static file server
+2. Serve the folder with any static file server (no build process needed), e.g. `python3 -m http.server 8000`, then open <http://localhost:8000>
+3. Don't open `index.html` directly from disk — the homepage `fetch()`es `data/projects.json`, which browsers block on `file://` (see [`LOCAL_DEVELOPMENT.md`](LOCAL_DEVELOPMENT.md))
 
 ### GitHub Pages Configuration
 
-- **Source:** Deploy from branch `master` / root
+- **Source:** Deploy from branch `main` / root
 - **Custom domain:** tekky.cc
 - **Enforce HTTPS:** Enabled
 

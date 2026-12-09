@@ -1,0 +1,101 @@
+{
+  "_comment": "Single source of truth for the project cards. To add a project, copy an object in 'projects', edit the fields, and commit. 'category' drives the filter tabs.",
+  "categories": [
+    { "id": "extension", "label": "Extensions" },
+    { "id": "app", "label": "Desktop Apps" }
+  ],
+  "projects": [
+    {
+      "id": "ssummarizer",
+      "name": "sSummarizer",
+      "category": "extension",
+      "version": "2.1",
+      "tagline": "Summarize articles, YouTube videos with clickable timestamps, and Reddit threads using your own AI provider key.",
+      "banner": "assets/images/extensions/ssummarizer/marquee.png",
+      "page": "extensions/ssummarizer.html",
+      "store": "https://chromewebstore.google.com/detail/mfeinoceemlohofficjnlgdbfaomhhpj"
+    },
+    {
+      "id": "syoutubeplaylist",
+      "name": "sYoutubePlaylist",
+      "category": "extension",
+      "version": "0.7",
+      "tagline": "Organize YouTube subscriptions into playlist groups and subgroups, and filter your feed directly inside YouTube.",
+      "banner": "assets/images/extensions/syoutubeplaylist/marquee.png",
+      "page": "extensions/syoutubeplaylist.html"
+    },
+    {
+      "id": "sreddithighlighter",
+      "name": "sRedditHighlighter",
+      "category": "extension",
+      "version": "1.5.1",
+      "tagline": "Highlight new comments posted since your last visit across old and new Reddit, and jump between replies with W and Q.",
+      "banner": "assets/images/extensions/sreddithighlighter/marquee.png",
+      "page": "extensions/sreddithighlighter.html"
+    },
+    {
+      "id": "sneatbookmarks",
+      "name": "sNeatBookmarks",
+      "category": "extension",
+      "version": "1.4",
+      "tagline": "Tree-style bookmark popup with instant search, address-bar lookup, theme presets, and custom CSS support.",
+      "banner": "assets/images/extensions/sneatbookmarks/marquee.png",
+      "page": "extensions/sneatbookmarks.html"
+    },
+    {
+      "id": "sbookmarkcleaner",
+      "name": "sBookmarkCleaner",
+      "category": "extension",
+      "version": "1.3",
+      "tagline": "Find dead bookmarks (404, 410, and DNS errors), spot duplicates across folders, and sort alphabetically.",
+      "banner": "assets/images/extensions/sbookmarkcleaner/marquee.png",
+      "page": "extensions/sbookmarkcleaner.html"
+    },
+    {
+      "id": "sgestures",
+      "name": "sGestures",
+      "category": "extension",
+      "version": "1.3.1",
+      "tagline": "Browse with right-click mouse gestures, rocker clicks, customizable trails, and flexible action mappings.",
+      "banner": "assets/images/extensions/sgestures/marquee.png",
+      "page": "extensions/sgestures.html"
+    },
+    {
+      "id": "stabcontrol",
+      "name": "sTabControl",
+      "category": "extension",
+      "version": "1.5",
+      "tagline": "Choose where new tabs open, control focus after closing a tab, and prevent duplicate tabs automatically.",
+      "banner": "assets/images/extensions/stabcontrol/marquee.png",
+      "page": "extensions/stabcontrol.html",
+      "store": "https://chromewebstore.google.com/detail/hblpjefcbinlhnbjlimmnmjldbobgcfc"
+    },
+    {
+      "id": "sundoclose",
+      "name": "sUndoClose",
+      "category": "extension",
+      "version": "1.3",
+      "tagline": "Reopen recently closed tabs in one click or with Alt+Z, complete with searchable local history and themes.",
+      "banner": "assets/images/extensions/sundoclose/marquee.png",
+      "page": "extensions/sundoclose.html"
+    },
+    {
+      "id": "sexport",
+      "name": "sExport Tabs",
+      "category": "extension",
+      "version": "0.4.1",
+      "tagline": "Save every open tab, window, and tab group to a plain text file and restore them into fresh windows later.",
+      "banner": "assets/images/extensions/sexport/marquee.png",
+      "page": "extensions/sexport.html"
+    },
+    {
+      "id": "swinshortcuts",
+      "name": "sWinShortcuts",
+      "category": "app",
+      "version": "1.0.0",
+      "tagline": "Per-application keyboard and mouse remapping for Windows, with macros, gaming assists, and per-monitor color presets.",
+      "icon": "assets/images/icons/swinshortcuts.png",
+      "page": "apps/swinshortcuts.html"
+    }
+  ]
+}

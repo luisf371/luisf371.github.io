@@ -103,6 +103,8 @@ body {
   /* 12px */
   --space-4: 1rem;
   /* 16px */
+  --space-5: 1.25rem;
+  /* 20px */
   --space-6: 1.5rem;
   /* 24px */
   --space-8: 2rem;
@@ -294,6 +296,7 @@ code {
 }
 
 .btn-primary:hover {
+  color: #ffffff;
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
   text-decoration: none;
@@ -662,13 +665,23 @@ code {
   text-decoration: none;
 }
 
+/* When the email link is rendered as a <button> for keyboard access,
+   strip the native button chrome so it reads as a footer link. */
+button.footer-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .footer-link:hover {
   color: var(--accent);
 }
 
 .footer-copyright {
   font-size: var(--text-sm);
-  color: var(--text-muted);
+  color: var(--text-tertiary);
 }
 
 /* ============================================
