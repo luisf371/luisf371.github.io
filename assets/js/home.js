@@ -18,9 +18,11 @@
   }
 
   // --- project card --------------------------------------------------------
-  function projectCard(project, index) {
+  function projectCard(project, index, badge) {
     var card = el('article', 'project-card');
     card.setAttribute('data-category', project.category);
+
+    if (badge) card.appendChild(el('span', 'project-ribbon', badge));
 
     // Decorative: the title link below names the card and covers all of it.
     var img = el('img', project.banner ? 'project-banner' : 'project-banner project-banner--icon');
@@ -110,10 +112,13 @@
   // --- boot ----------------------------------------------------------------
   function render(grid, data) {
     var projects = data.projects || [];
-    projects.forEach(function (p, i) { grid.appendChild(projectCard(p, i)); });
+    var categories = data.categories || [];
+    var badges = {};
+    categories.forEach(function (c) { badges[c.id] = c.badge; });
+    projects.forEach(function (p, i) { grid.appendChild(projectCard(p, i, badges[p.category])); });
 
     var bar = document.getElementById('filter-bar');
-    if (bar) buildFilters(bar, grid, data.categories || [], projects);
+    if (bar) buildFilters(bar, grid, categories, projects);
   }
 
   function showError(grid) {

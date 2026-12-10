@@ -116,7 +116,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -137,7 +136,34 @@
   object-fit: cover;
   background-color: var(--bg-tertiary);
   border-bottom: 1px solid var(--border);
+  /* The card does not clip (the ribbon hangs over its edge), so round the banner here. */
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
 }
+
+/* Type label straddling the card's top edge, half off the banner so it never blends in. */
+.project-ribbon {
+  position: absolute;
+  top: 0;
+  right: var(--space-4);
+  transform: translateY(-50%);
+  z-index: 1;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background-color: #334155;
+  border: 2px solid var(--bg-card);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* All four pass 4.5:1 contrast with white text. */
+.project-card[data-category="extension"] .project-ribbon { background-color: #1d4ed8; }
+.project-card[data-category="app"] .project-ribbon { background-color: #6d28d9; }
+.project-card[data-category="streamdeck"] .project-ribbon { background-color: #c2410c; }
+.project-card[data-category="notepadpp"] .project-ribbon { background-color: #be185d; }
 
 /* A project without a banner shows its icon in the same slot. */
 .project-banner--icon {

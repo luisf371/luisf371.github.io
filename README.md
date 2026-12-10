@@ -15,7 +15,7 @@ To **add or change a project**, edit `data/projects.json`:
 {
   "id": "myproject",                 // unique slug
   "name": "myProject",
-  "category": "extension",           // "extension", "app", or "plugin" (drives the filter tabs)
+  "category": "extension",           // an "id" from "categories" (drives the filter tabs and card ribbon)
   "version": "1.0",                  // optional; shown as "v1.0" on the card
   "tagline": "One or two sentences shown on the card.",
   "banner": "assets/images/extensions/myproject/marquee.png",  // wide 5:2 preview image
@@ -34,11 +34,11 @@ To **add or change a project**, edit `data/projects.json`:
 
 1. **sSummarizer** - AI-powered page, YouTube, and Reddit summarization
 2. **sYoutubePlaylist** - YouTube subscription playlist groups and feed filter bar
-3. **sRedditHighlighter** - Highlights new Reddit comments since your last visit
-4. **sNeatBookmarks** - Tree-style bookmark management popup
-5. **sBookmarkCleaner** - Find dead bookmarks (`404`, `410`, DNS errors), duplicates, and sort folders
-6. **sGestures** - Mouse gestures and rocker-click navigation
-7. **sTabControl** - New-tab placement, post-close focus, and duplicate-tab prevention
+3. **sTabControl** - New-tab placement, post-close focus, and duplicate-tab prevention
+4. **sRedditHighlighter** - Highlights new Reddit comments since your last visit
+5. **sNeatBookmarks** - Tree-style bookmark management popup
+6. **sBookmarkCleaner** - Find dead bookmarks (`404`, `410`, DNS errors), duplicates, and sort folders
+7. **sGestures** - Mouse gestures and rocker-click navigation
 8. **sUndoClose** - Restore recently closed tabs with searchable local history
 9. **sExport Tabs** - Export and restore windows and tab groups as plain text
 10. **sWinShortcuts** - Per-application keyboard and mouse remapping for Windows

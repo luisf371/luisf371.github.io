@@ -1,9 +1,10 @@
 {
-  "_comment": "Single source of truth for the project cards. To add a project, copy an object in 'projects', edit the fields, and commit. 'category' drives the filter tabs.",
+  "_comment": "Single source of truth for the project cards. To add a project, copy an object in 'projects', edit the fields, and commit. 'category' drives the filter tabs and the card ribbon.",
   "categories": [
-    { "id": "extension", "label": "Extensions" },
-    { "id": "app", "label": "Desktop Apps" },
-    { "id": "plugin", "label": "Plugins" }
+    { "id": "extension", "label": "Chrome Extensions", "badge": "Chrome Extension" },
+    { "id": "app", "label": "Windows Apps", "badge": "Windows App" },
+    { "id": "streamdeck", "label": "Stream Deck", "badge": "Stream Deck Plugin" },
+    { "id": "notepadpp", "label": "Notepad++", "badge": "Notepad++ Plugin" }
   ],
   "projects": [
     {
@@ -23,7 +24,18 @@
       "version": "0.7",
       "tagline": "Organize YouTube subscriptions into playlist groups and subgroups, and filter your feed directly inside YouTube.",
       "banner": "assets/images/extensions/syoutubeplaylist/marquee.png",
-      "page": "extensions/syoutubeplaylist.html"
+      "page": "extensions/syoutubeplaylist.html",
+      "store": "https://chromewebstore.google.com/detail/jljaeoajldfhkfnpnjojffcpiejplafc"
+    },
+    {
+      "id": "stabcontrol",
+      "name": "sTabControl",
+      "category": "extension",
+      "version": "1.5",
+      "tagline": "Choose where new tabs open, control focus after closing a tab, and prevent duplicate tabs automatically.",
+      "banner": "assets/images/extensions/stabcontrol/marquee.png",
+      "page": "extensions/stabcontrol.html",
+      "store": "https://chromewebstore.google.com/detail/hblpjefcbinlhnbjlimmnmjldbobgcfc"
     },
     {
       "id": "sreddithighlighter",
@@ -62,16 +74,6 @@
       "page": "extensions/sgestures.html"
     },
     {
-      "id": "stabcontrol",
-      "name": "sTabControl",
-      "category": "extension",
-      "version": "1.5",
-      "tagline": "Choose where new tabs open, control focus after closing a tab, and prevent duplicate tabs automatically.",
-      "banner": "assets/images/extensions/stabcontrol/marquee.png",
-      "page": "extensions/stabcontrol.html",
-      "store": "https://chromewebstore.google.com/detail/hblpjefcbinlhnbjlimmnmjldbobgcfc"
-    },
-    {
       "id": "sundoclose",
       "name": "sUndoClose",
       "category": "extension",
@@ -101,7 +103,7 @@
     {
       "id": "nppmarkdownreader",
       "name": "NppMarkdownReader",
-      "category": "plugin",
+      "category": "notepadpp",
       "version": "0.1.1",
       "tagline": "Read Markdown right inside Notepad++, with a table of contents, light and dark themes, and PDF export.",
       "banner": "assets/images/plugins/nppmarkdownreader/marquee.png",
@@ -110,7 +112,7 @@
     {
       "id": "aiusage",
       "name": "AI Usage",
-      "category": "plugin",
+      "category": "streamdeck",
       "version": "0.3.1",
       "tagline": "Stream Deck keys that show your Claude Code, Codex, Copilot, and Antigravity quotas, with reset countdowns and warning colors.",
       "banner": "assets/images/plugins/aiusage/marquee.png",
@@ -119,7 +121,7 @@
     {
       "id": "audiomaster",
       "name": "Audio Master",
-      "category": "plugin",
+      "category": "streamdeck",
       "version": "1.4.1",
       "tagline": "Stream Deck keys to switch audio outputs, set each app's volume, mute Discord, and balance game and chat audio.",
       "banner": "assets/images/plugins/audiomaster/marquee.png",
